@@ -1,5 +1,7 @@
 # PDF product image completion report
 
+Historical image-update evidence from the earlier development phase. The cleanup recommendations below describe the former legacy-hosting hold; the owner has since confirmed retirement and the obsolete static implementation was removed. See [the final cleanup report](../FINAL-CLEANUP-REPORT.md) for the current architecture and removal evidence. Product image/source mappings and historical results below are preserved.
+
 Current branch: `feature/storefront-modernization`. Local target: **`iraseth_dev` at `127.0.0.1:27017`**. Production was not accessed.
 
 ## Recovery and source review

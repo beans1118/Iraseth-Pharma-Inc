@@ -1,0 +1,125 @@
+{
+  "database": "iraseth_dev",
+  "candidate_count": 124,
+  "unchanged_development_fingerprints": {
+    "backups": {
+      "count": 0,
+      "sha256": "29e0c6c1ef6593637108f8784c022c7381218bc1300d630baa3ad6d14b729916"
+    },
+    "brochure_imports": {
+      "count": 0,
+      "sha256": "736ba1e45908932f1a11a1f9ed756e8f747f34b5acaaf0bbc9af1575137e8825"
+    },
+    "catalog_events": {
+      "count": 130,
+      "sha256": "4cd6473a34d30c570b95afe70d1865fb370f7fa5d6ad7d61e89784dd5afd6bc5"
+    },
+    "communication_requests": {
+      "count": 0,
+      "sha256": "e8d415fa0b4b3a821d9bbb4d97230a5c96de2eb1eff890750f4542374a1400da"
+    },
+    "counters": {
+      "count": 1,
+      "sha256": "3ddd96d3f1d643e1b06e7e1b2d7de70d4b88bbab0645969633fded1d80e5770c"
+    },
+    "inventory_adjustments": {
+      "count": 0,
+      "sha256": "47b82481220d7d76a1a4298d828c0834309993cf0c6615fed5deab2bf283f0f1"
+    },
+    "inventory_batches": {
+      "count": 4,
+      "sha256": "1adeee85c381b1afee06d68a4b67a7c862369c9102535244728237811b052a32"
+    },
+    "inventory_logs": {
+      "count": 0,
+      "sha256": "a0d8681db37263c19789779f09dd21f11c6799df74e8363633b26c15e1405713"
+    },
+    "inventory_operations": {
+      "count": 6,
+      "sha256": "f11565f305a25364159f67321a17dbea19f708f69322ac4ebd7c7e38c1edbb70"
+    },
+    "invoice_events": {
+      "count": 0,
+      "sha256": "765e97f02ff4ddc2d5ca14e3c13569fcd5914240f660beeabcd28999059ebdef"
+    },
+    "invoices": {
+      "count": 0,
+      "sha256": "27daa43f1b3268f5fed2f7f3d939a88794f43a5d55b754be9f4f9b3c3c220cec"
+    },
+    "orders": {
+      "count": 2,
+      "sha256": "6657edbb1dbf285a212f9baacf70cd85d6e3159fe80e71bd4e7e03bf92ae3b4f"
+    },
+    "products": {
+      "count": 128,
+      "sha256": "87ff804f866dc88458b176147c0f08f9fac689c02c1ee63c75a2a48a7ea6c18c"
+    },
+    "quotation_events": {
+      "count": 6,
+      "sha256": "07b12770bbd1692f484c12e3afd7479e4adb4d0b820f48a2583531229bdf10f2"
+    },
+    "quotations": {
+      "count": 2,
+      "sha256": "f62901e846d063410a01f18b3232d1454ad7a92e2844a88633edfc39837da101"
+    },
+    "rate_limits": {
+      "count": 0,
+      "sha256": "b9a549a83c7f3f8a4e2009f2e5a22667000ae353e8ba2f9fbb0454d8e6f11113"
+    },
+    "sessions": {
+      "count": 7,
+      "sha256": "ee3e8cbce0d8dffeadbf10e353a90774f748695776ad0df77fec9990765ca432"
+    },
+    "stock_movements": {
+      "count": 5,
+      "sha256": "ab143a56ada2ccd73aa2934dd342efe83e20cf3be6a786ab897708bc03fae383"
+    },
+    "stock_reservations": {
+      "count": 1,
+      "sha256": "d567551516aacb44cc3db610ae8a0d3872c2b2c4e3afcec3d7141278005821e7"
+    },
+    "support_challenges": {
+      "count": 0,
+      "sha256": "62facabd055c6db229d5f2822dd49a0b6ffad94126864c5cb8b5ff704afc6ed8"
+    },
+    "support_messages": {
+      "count": 0,
+      "sha256": "17ca7092b8c0d2727ded6801c13135b34cabd967fb7af9652c4a938903ac49bf"
+    },
+    "support_rate_limits": {
+      "count": 0,
+      "sha256": "b9a549a83c7f3f8a4e2009f2e5a22667000ae353e8ba2f9fbb0454d8e6f11113"
+    },
+    "support_sessions": {
+      "count": 0,
+      "sha256": "35a6a785c37664ca5785ae0743abbb91bf6b3fa8dc1826ca433141e16478f6ee"
+    },
+    "support_threads": {
+      "count": 0,
+      "sha256": "7ac954740a0820c46768eebcbd3eaff0d96fb014a15bba74f56e1c9684341d17"
+    },
+    "system_metadata": {
+      "count": 1,
+      "sha256": "1e8d89a143a09610d214341c5f0474db13fc6c4673fe493fbc2e206fba2717cc"
+    },
+    "tracking_challenges": {
+      "count": 0,
+      "sha256": "0a383cc1cb816f70aa896f23ba02a6619fc8242254d503a634610863b1f2d7f7"
+    },
+    "users": {
+      "count": 1,
+      "sha256": "70358c24c1b90706872f6936891ccbd9ed35e579a3db3520a9b5f16d7661e880"
+    }
+  },
+  "private_environment_files_unchanged": 3,
+  "head_and_index_entries_unchanged": true,
+  "legacy_files_unchanged": 61,
+  "next_build_traces_checked": 20,
+  "legacy_runtime_dependencies": 0,
+  "backend_tests": 233,
+  "setup_tests": 38,
+  "browser_workflow_scenarios": 15,
+  "empty_catalog_browser_checks": 2,
+  "existing_database_writes": 0,
+  "commits_pushes_deployments": 0
+}

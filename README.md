@@ -11,7 +11,7 @@ The current system uses a Flask/MongoDB API, a React employee dashboard and a Ne
 
 ## Local development
 
-For a fresh clone, follow [the company developer setup](DEVELOPER-SETUP.md). It installs dependencies and safely reconstructs the 124 approved brochure products in the default local `iraseth` database, with explicit local overrides supported. Git does not transfer MongoDB records; the 3 original products cannot be reconstructed from committed placeholders. Setup has a database dry run and never overwrites existing data.
+For a fresh clone, follow [the company developer setup](DEVELOPER-SETUP.md). Setup preserves existing data and starts new catalogs with **zero products**. Authorized staff enter products manually through the Inventory Dashboard; no brochure import is required or run at startup. Git does not transfer MongoDB records or uploaded galleries.
 
 Use Python 3.12, Node.js 24 and local MongoDB with replica set `rs0`. Keep existing environment files private; example files document settings. See each application's README and [the documentation index](docs/README.md).
 
@@ -41,12 +41,12 @@ The dashboard's default Vite port is 5173 and Next.js uses 3000. Review configur
 
 Automated record-changing tests use `iraseth_test` on a separate disposable MongoDB instance. Follow the developer guide and set `IRASETH_TEST_MONGO_PORT=27028`; the backend verifies the actual test endpoint. Do not seed, migrate or import into `iraseth_dev` as a test setup. Product creation does not add stock: receiving uses batches, and provisional PDF identities block stock operations until genuine SKU and unit confirmation.
 
-Run the [current verification procedure](docs/GITHUB-REVIEW-CHECKLIST.md). Latest cleanup results and exact retained legacy dependencies are in [the repository cleanup report](docs/REPOSITORY-CLEANUP-REPORT.md). Build checks do not establish external SMTP delivery or cloud readiness by themselves.
+Run the [current verification procedure](docs/GITHUB-REVIEW-CHECKLIST.md). Latest cleanup results and exact retained legacy dependencies are in [the final cleanup report](docs/FINAL-CLEANUP-REPORT.md). Build checks do not establish external SMTP delivery or cloud readiness by themselves.
 
-## Deployment and retained legacy files
+## Deployment and source references
 
 Follow [the staging deployment plan](docs/STAGING-DEPLOYMENT-PLAN.md) for the Render root/start command, separate Vercel project roots, isolated Atlas database, secrets, SMTP and health checks. Deployment, provisioning, commits and pushes require separate authorization.
 
-`storefront/` is the old React app, not the active customer storefront. Its build clears/recreates `site/` and copies root `admin.html`, `js/`, `css/` and `assets/`. That connected legacy group remains until static-host ownership and URL retirement are resolved. Do not run its build or select those folders as the new deployment roots. `legacy-storefront/data.js` remains for the unresolved old admin dependency. Company-source content and imagery are retained.
+The owner has retired the old static website. Its source, generated output and old admin/scripts/styles have been removed. The only application roots are `backend/`, `frontend/` and `storefront-next/`; use these roots for development and future deployment. Active brand images remain in `storefront-next/public/brand/`. The original ISO graphic is preserved as [reference media](docs/company-source/iso_logo.png), without asserting certification. Historical company-content and image attribution remains in [the provenance record](storefront-next/docs/CONTENT_PROVENANCE.md).
 
 Superadmin and Sub-admin writes remain subject to backend permissions and stock safeguards; Board Admin is read-only. Stakeholder UAT and permissions sign-off remain required before production.

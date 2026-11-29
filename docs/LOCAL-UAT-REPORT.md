@@ -1,5 +1,7 @@
 # Final local UAT — 16 November 2026
 
+Historical results from 16 November 2026. The commands, excluded tests, private .env.test assumptions and counts below describe that earlier run. Use [the current verification checklist](GITHUB-REVIEW-CHECKLIST.md) with the separate disposable MongoDB endpoint on port 27028 and sanitized test settings; see [the final cleanup report](FINAL-CLEANUP-REPORT.md) for current results. No product seeding or brochure import is required for normal setup.
+
 Branch: `feature/storefront-modernization`. Feature development paused. **201 backend tests and all 14 browser scenarios passed.** Dashboard and storefront builds/checks passed. One functional UI defect was fixed and retested. A minor desktop layout inconsistency remains. Live SMTP delivery is blocked by missing configuration.
 
 All automated record changes used **iraseth_test** on the local MongoDB replica set. No actual brochure candidates were imported, including into the test database. The positive 124-source import test and the older browser suite that imports a brochure product were deliberately excluded. Synthetic brochure validation/transaction tests remain in the backend suite.

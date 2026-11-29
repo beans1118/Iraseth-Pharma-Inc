@@ -1,5 +1,7 @@
 # Company developer setup verification
 
+Historical evidence. Current setup uses manual product entry and zero initial products; see [FINAL-CLEANUP-REPORT.md](FINAL-CLEANUP-REPORT.md) and [DEVELOPER-SETUP.md](../DEVELOPER-SETUP.md). Earlier counts and paths below describe the prior state.
+
 Verified 19 November 2026. The official Windows handover is [DEVELOPER-SETUP.md](../DEVELOPER-SETUP.md). The source and test evidence were reviewed on `main` for a local handover commit. No push or deployment was performed.
 
 ## Result

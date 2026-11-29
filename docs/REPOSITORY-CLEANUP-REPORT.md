@@ -1,5 +1,7 @@
 # Repository cleanup report
 
+Historical evidence. Current setup uses manual product entry and zero initial products; see [FINAL-CLEANUP-REPORT.md](FINAL-CLEANUP-REPORT.md) and [DEVELOPER-SETUP.md](../DEVELOPER-SETUP.md). Earlier counts and paths below describe the prior state.
+
 Target: current local `feature/storefront-modernization` working tree. This is a bounded cleanup of proven obsolete files, not a retirement of unknown external static hosting. No commit, push, merge, deployment, Git reset/clean/restore/stash, backup folder or development-database write was performed.
 
 ## Exact removals and move

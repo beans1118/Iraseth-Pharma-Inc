@@ -49,9 +49,10 @@ try {
     $environmentArgs = @('backend/tools/configure_local.py', '--database', $Database, '--uri', $MongoUri)
     if ($Status) { $environmentArgs += '--check' }
     Invoke-Checked $pythonExe $environmentArgs
-    $catalogArgs = @('backend/tools/setup_local_catalog.py', '--database', $Database, '--uri', $MongoUri)
-    if ($Apply) { $catalogArgs += @('--apply', '--confirm-database', $Database) }
-    Invoke-Checked $pythonExe $catalogArgs
+    $databaseArgs = @('backend/tools/setup_local_empty.py', '--database', $Database, '--uri', $MongoUri)
+    if ($Apply) { $databaseArgs += @('--apply', '--confirm-database', $Database) }
+    Invoke-Checked $pythonExe $databaseArgs
+    Write-Host 'No products are imported. Authorized staff add products through the Inventory Dashboard.'
     Write-Host 'See DEVELOPER-SETUP.md for account setup, startup, testing and troubleshooting.'
 } finally {
     Pop-Location

@@ -15,10 +15,10 @@ import hmac
 
 BACKEND=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(BACKEND))
-from dotenv import dotenv_values
-settings=dotenv_values(BACKEND/'.env.test')
-assert settings.get('APP_ENV')=='testing' and settings.get('MONGO_DB_NAME')=='iraseth_test'
-assert settings.get('MONGO_URI')=='mongodb://127.0.0.1:27017/?replicaSet=rs0'
+from utils.test_configuration import local_test_settings
+if os.environ.get('IRASETH_TEST_MONGO_PORT') != '27028':
+    raise RuntimeError('Browser writes require the separate disposable MongoDB instance on port 27028.')
+settings, safe_uri, safe_port = local_test_settings(BACKEND)
 for key,value in settings.items():
     if value is not None:os.environ[key]=value
 os.environ.update(APP_ENV='testing',MONGO_DB_NAME='iraseth_test',MONGO_URI=settings['MONGO_URI'],BATCH_MODE='false',SMTP_HOST='',EMAIL_ASYNC='false',RATE_LIMIT_LOGIN_PER_MINUTE='10000')
@@ -32,7 +32,7 @@ from extensions import db
 from PIL import Image
 from utils.security import hash_password
 from werkzeug.serving import make_server
-assert db.name=='iraseth_test' and db.client.address==('127.0.0.1',27017)
+assert db.name=='iraseth_test' and db.client.address==('127.0.0.1',safe_port)
 marker=config['marker'];prefix='PYTEST-BROWSER-'+marker
 ids=[prefix+f'-{i:03}' for i in range(105)]
 pdf_ids=[]

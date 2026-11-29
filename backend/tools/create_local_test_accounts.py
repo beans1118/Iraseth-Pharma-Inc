@@ -24,7 +24,7 @@ def ensure_local_target(config):
     if config.APP_ENV != "development":
         raise ValueError("APP_ENV must be development. This tool is only for local testing.")
     if config.MONGO_DB_NAME == 'iraseth' or config.MONGO_DB_NAME.startswith('iraseth_local_'):
-        from tools.setup_local_catalog import validate_target
+        from tools.local_target import validate_target
         validate_target(config.MONGO_DB_NAME, config.MONGO_URI)
     elif config.MONGO_DB_NAME not in ("iraseth_dev", "iraseth_uat"):
         raise ValueError("Use the default local iraseth or an explicit approved local sandbox target.")

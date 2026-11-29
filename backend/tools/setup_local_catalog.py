@@ -1,4 +1,6 @@
-"""Reconstruct reviewed brochure products in a NEW, explicitly named local DB.
+"""Historical opt-in reconstruction; NOT used by company setup or app startup.
+
+Reconstruct reviewed brochure products in a NEW, explicitly named local DB.
 
 Read-only by default. Does not load .env or start Flask. Never repairs an existing
 database. Product validation/persistence use the existing brochure/product services.
@@ -10,34 +12,16 @@ import hashlib
 import json
 import os
 from pathlib import Path
-import re
 import sys
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import urlsplit
 from uuid import uuid4
 
 BACKEND = Path(__file__).resolve().parents[1]
 ROOT = BACKEND.parent
 sys.path.insert(0, str(BACKEND))
-DEFAULT_DATABASE = 'iraseth'
-DEFAULT_URI = 'mongodb://127.0.0.1:27017/?replicaSet=rs0'
 
 
-def validate_target(database, uri):
-    if (database not in (DEFAULT_DATABASE, 'iraseth_dev')
-            and not re.fullmatch(r'iraseth_local_[a-z][a-z0-9_]{0,39}', database or '')) or re.search(r'prod|staging', database or '', re.I):
-        raise ValueError('Use iraseth, or an explicit iraseth_local_<purpose> override. iraseth_dev is read-only; test/production/staging targets are refused.')
-    try:
-        parsed = urlsplit(uri)
-        options = parse_qs(parsed.query, keep_blank_values=True)
-        valid = (parsed.scheme == 'mongodb' and parsed.hostname in ('127.0.0.1', 'localhost', '::1')
-                 and parsed.username is None and parsed.password is None and ',' not in parsed.netloc
-                 and parsed.path in ('', '/') and 0 < (parsed.port or 27017) < 65536
-                 and options.get('replicaSet') == ['rs0']
-                 and set(options) <= {'replicaSet'})
-    except (TypeError, ValueError):
-        valid = False
-    if not valid:
-        raise ValueError('Use one credential-free loopback MongoDB endpoint with /?replicaSet=rs0; no remote discovery, credentials, URI database or other options.')
+from tools.local_target import validate_target, DEFAULT_DATABASE, DEFAULT_URI
 
 
 def read_json(path):

@@ -4,11 +4,11 @@ Flask, MongoDB and Socket.IO backend for the employee dashboard and Next.js stor
 
 ## Local setup
 
-Fresh developers should use [DEVELOPER-SETUP.md](../DEVELOPER-SETUP.md) and `scripts/setup-local.ps1`. The guarded catalog initializer reconstructs 124 provisional brochure products and verified galleries through the existing services, in a fresh local `iraseth` database by default. Explicit sandbox overrides are supported; existing `iraseth_dev` is report-only. It supplies empty-stock batch readiness there and preserves occupied databases. Staff accounts are created separately with the existing interactive bootstrap; no accounts or operational records are copied.
+Fresh developers should use [DEVELOPER-SETUP.md](../DEVELOPER-SETUP.md) and `scripts/setup-local.ps1`. Normal setup checks MongoDB without writes. Explicit `-Apply` initializes only batch readiness in an empty local `iraseth` database, with zero products. Occupied databases are preserved and `iraseth_dev` is always read-only. Accounts are created separately through the interactive bootstrap; products are entered through the authenticated employee dashboard.
 
 Use Python 3.12 and a local MongoDB replica set `rs0`. From `backend/`, create/activate a virtual environment and install `requirements.txt`. Create `.env` from the example only if absent, then configure the intended local target and a unique JWT secret. Preserve existing environment files and inventory. `python app.py` starts the local API; `GET /api/health` and `GET /api/ready` check liveness and readiness.
 
-**Do not run `seed.py` on an existing database.** It deletes/replaces products. It is retained as historical tooling, not a staging or test setup command. No startup/build command imports products or copies development data. Do not bootstrap users, migrate inventory or create a readiness marker without separate authorization for the exact database. Use the staging plan's guarded initializer for a separately authorized, empty `iraseth_staging` target.
+The destructive historical `seed.py` and placeholder seed manifest have been retired. No startup/build command imports products or copies development data. Do not bootstrap users, migrate inventory or create a readiness marker without separate authorization for the exact database. Use the staging plan's guarded initializer for a separately authorized, empty `iraseth_staging` target.
 
 ## Isolated regression tests
 
@@ -28,7 +28,7 @@ try {
 }
 ```
 
-The explicit disposable mode reads the sanitized `.env.test.example` and locks the actual client to `127.0.0.1:27028`, database `iraseth_test`, before importing Flask. The brochure tool's test subprocess follows the same guarded mode. Existing `.env.test` settings remain untouched. Without the explicit flag, the historical 27017 test workflow remains supported; use disposable mode for company handover verification. PDF test identities and stock examples never approve live SKUs or sale units. Optional `requirements-brochure.txt` supports offline PDF reconstruction. Current evidence is in [the setup report](../docs/LOCAL-SETUP-REPORT.md).
+The explicit disposable mode reads the sanitized `.env.test.example` and locks the actual client to `127.0.0.1:27028`, database `iraseth_test`, before importing Flask. The brochure tool's test subprocess follows the same guarded mode. Existing `.env.test` settings remain untouched. Without the explicit flag, the historical 27017 test workflow remains supported; use disposable mode for company handover verification. PDF test identities and stock examples never approve live SKUs or sale units. Optional `requirements-brochure.txt` supports offline PDF reconstruction. Current verification is in [the final cleanup report](../docs/FINAL-CLEANUP-REPORT.md). The [earlier setup report](../docs/LOCAL-SETUP-REPORT.md) is historical evidence of superseded brochure reconstruction.
 
 ## Current API and safeguards
 
@@ -42,4 +42,4 @@ The explicit disposable mode reads the sanitized `.env.test.example` and locks t
 
 ## Deployment snapshot
 
-Render builds from the repository root with `pip install -r backend/requirements.txt` and starts `gunicorn --config backend/gunicorn.conf.py app:app`. Keep `docs/brochure/` available to protected review/import tooling. Use Atlas staging-only credentials and `iraseth_staging` only after separately authorized provisioning. Real environments, secrets, dependencies, database exports and generated builds are ignored. Git contains source/media, not existing MongoDB product records or uploaded galleries. The approved source reconstruction is documented in the developer guide.
+Render builds from the repository root with `pip install -r backend/requirements.txt` and starts `gunicorn --config backend/gunicorn.conf.py app:app`. Keep `docs/brochure/` available to protected review/import tooling. Use Atlas staging-only credentials and `iraseth_staging` only after separately authorized provisioning. Real environments, secrets, dependencies, database exports and generated builds are ignored. Git contains source/media, not existing MongoDB product records or uploaded galleries. The current developer guide documents manual product entry and empty-database initialization.

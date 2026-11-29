@@ -1,4 +1,4 @@
-/** Migrated from storefront/src/pages in the uploaded Iraseth repository. */
+/** Company content; historical source attribution is retained in docs/CONTENT_PROVENANCE.md. */
 export const company = {
   name: 'Iraseth Pharma Incorporated',
   established: 'July 2013',

@@ -6,7 +6,8 @@ import secrets
 import sys
 
 from dotenv import dotenv_values
-from setup_local_catalog import validate_target, DEFAULT_DATABASE, DEFAULT_URI
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from tools.local_target import validate_target, DEFAULT_DATABASE, DEFAULT_URI
 
 ROOT = Path(__file__).resolve().parents[2]
 

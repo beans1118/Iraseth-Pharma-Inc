@@ -1,0 +1,409 @@
+path	classification	reason
+.gitattributes	KEEP	HANDOVER/CONFIG
+.gitignore	KEEP	HANDOVER/CONFIG
+.vscode/settings.json	KEEP	HANDOVER/CONFIG
+DEVELOPER-SETUP.md	KEEP	HANDOVER/CONFIG
+README.md	KEEP	HANDOVER/CONFIG
+admin.html	SAFE TO DELETE	REMOVED: owner-confirmed retired static implementation; active apps independent
+assets/ceo.png	SAFE TO DELETE	REMOVED: owner-confirmed retired static implementation; active apps independent
+assets/iso_logo.png	SAFE TO DELETE	MIGRATED: original ISO reference retained at docs/company-source/iso_logo.png
+assets/logo-mark.png	SAFE TO DELETE	REMOVED: owner-confirmed retired static implementation; active apps independent
+assets/logo.png	SAFE TO DELETE	REMOVED: owner-confirmed retired static implementation; active apps independent
+backend/.env.example	KEEP	API/TESTS/TOOLS
+backend/.env.test.example	KEEP	API/TESTS/TOOLS
+backend/README.md	KEEP	API/TESTS/TOOLS
+backend/app.py	KEEP	API/TESTS/TOOLS
+backend/config.py	KEEP	API/TESTS/TOOLS
+backend/extensions.py	KEEP	API/TESTS/TOOLS
+backend/gunicorn.conf.py	KEEP	API/TESTS/TOOLS
+backend/local_setup_tests/test_empty_setup.py	KEEP	API/TESTS/TOOLS
+backend/local_setup_tests/test_setup_local.py	KEEP	API/TESTS/TOOLS
+backend/migrations/legacy_inventory.py	KEEP	API/TESTS/TOOLS
+backend/migrations/verify_and_activate.py	KEEP	API/TESTS/TOOLS
+backend/modules/__init__.py	KEEP	API/TESTS/TOOLS
+backend/modules/alerts/__init__.py	KEEP	API/TESTS/TOOLS
+backend/modules/alerts/routes.py	KEEP	API/TESTS/TOOLS
+backend/modules/analytics/__init__.py	KEEP	API/TESTS/TOOLS
+backend/modules/analytics/routes.py	KEEP	API/TESTS/TOOLS
+backend/modules/brochure/__init__.py	KEEP	API/TESTS/TOOLS
+backend/modules/brochure/assessment.py	KEEP	API/TESTS/TOOLS
+backend/modules/brochure/review_sheet.py	KEEP	API/TESTS/TOOLS
+backend/modules/brochure/routes.py	KEEP	API/TESTS/TOOLS
+backend/modules/brochure/service.py	KEEP	API/TESTS/TOOLS
+backend/modules/inventory/__init__.py	KEEP	API/TESTS/TOOLS
+backend/modules/inventory/readiness.py	KEEP	API/TESTS/TOOLS
+backend/modules/inventory/routes.py	KEEP	API/TESTS/TOOLS
+backend/modules/inventory/service.py	KEEP	API/TESTS/TOOLS
+backend/modules/invoices/__init__.py	KEEP	API/TESTS/TOOLS
+backend/modules/invoices/routes.py	KEEP	API/TESTS/TOOLS
+backend/modules/orders/__init__.py	KEEP	API/TESTS/TOOLS
+backend/modules/orders/routes.py	KEEP	API/TESTS/TOOLS
+backend/modules/product_metadata.py	KEEP	API/TESTS/TOOLS
+backend/modules/public_catalog/__init__.py	KEEP	API/TESTS/TOOLS
+backend/modules/public_catalog/routes.py	KEEP	API/TESTS/TOOLS
+backend/modules/quotations/__init__.py	KEEP	API/TESTS/TOOLS
+backend/modules/quotations/routes.py	KEEP	API/TESTS/TOOLS
+backend/modules/support/__init__.py	KEEP	API/TESTS/TOOLS
+backend/modules/support/routes.py	KEEP	API/TESTS/TOOLS
+backend/modules/tracking/__init__.py	KEEP	API/TESTS/TOOLS
+backend/modules/tracking/routes.py	KEEP	API/TESTS/TOOLS
+backend/products_seed.json	SAFE TO DELETE	DEMO-SEED
+backend/realtime.py	KEEP	API/TESTS/TOOLS
+backend/requirements-brochure.txt	KEEP	API/TESTS/TOOLS
+backend/requirements-dev.txt	KEEP	API/TESTS/TOOLS
+backend/requirements.txt	KEEP	API/TESTS/TOOLS
+backend/routes/__init__.py	KEEP	API/TESTS/TOOLS
+backend/routes/auth.py	KEEP	API/TESTS/TOOLS
+backend/routes/backup.py	KEEP	API/TESTS/TOOLS
+backend/routes/inventory.py	KEEP	API/TESTS/TOOLS
+backend/routes/logs.py	KEEP	API/TESTS/TOOLS
+backend/routes/orders.py	KEEP	API/TESTS/TOOLS
+backend/routes/products.py	KEEP	API/TESTS/TOOLS
+backend/routes/users.py	KEEP	API/TESTS/TOOLS
+backend/seed.py	SAFE TO DELETE	DEMO-SEED
+backend/tests/conftest.py	KEEP	API/TESTS/TOOLS
+backend/tests/test_alert_thresholds.py	KEEP	API/TESTS/TOOLS
+backend/tests/test_analytics.py	KEEP	API/TESTS/TOOLS
+backend/tests/test_auth.py	KEEP	API/TESTS/TOOLS
+backend/tests/test_auth_sessions.py	KEEP	API/TESTS/TOOLS
+backend/tests/test_batch_api_end_to_end.py	KEEP	API/TESTS/TOOLS
+backend/tests/test_batch_mode.py	KEEP	API/TESTS/TOOLS
+backend/tests/test_brochure_import.py	KEEP	API/TESTS/TOOLS
+backend/tests/test_brochure_real_manifest.py	KEEP	API/TESTS/TOOLS
+backend/tests/test_brochure_staff_workflow.py	KEEP	API/TESTS/TOOLS
+backend/tests/test_cleanup_image_candidates.py	KEEP	API/TESTS/TOOLS
+backend/tests/test_dashboard_optimization.py	KEEP	API/TESTS/TOOLS
+backend/tests/test_health.py	KEEP	API/TESTS/TOOLS
+backend/tests/test_inquiry_acceptance.py	KEEP	API/TESTS/TOOLS
+backend/tests/test_inventory.py	KEEP	API/TESTS/TOOLS
+backend/tests/test_inventory_alerts.py	KEEP	API/TESTS/TOOLS
+backend/tests/test_inventory_concurrency.py	KEEP	API/TESTS/TOOLS
+backend/tests/test_inventory_rollback.py	KEEP	API/TESTS/TOOLS
+backend/tests/test_invoices.py	KEEP	API/TESTS/TOOLS
+backend/tests/test_local_account_bootstrap.py	KEEP	API/TESTS/TOOLS
+backend/tests/test_order_fulfillment.py	KEEP	API/TESTS/TOOLS
+backend/tests/test_order_status_transitions.py	KEEP	API/TESTS/TOOLS
+backend/tests/test_order_support_chat.py	KEEP	API/TESTS/TOOLS
+backend/tests/test_orders.py	KEEP	API/TESTS/TOOLS
+backend/tests/test_pdf_image_updates.py	KEEP	API/TESTS/TOOLS
+backend/tests/test_pdf_products_existing_system.py	KEEP	API/TESTS/TOOLS
+backend/tests/test_phase4f_resilience.py	KEEP	API/TESTS/TOOLS
+backend/tests/test_phase7_rbac.py	KEEP	API/TESTS/TOOLS
+backend/tests/test_product_metadata.py	KEEP	API/TESTS/TOOLS
+backend/tests/test_products.py	KEEP	API/TESTS/TOOLS
+backend/tests/test_public_catalog_phase2.py	KEEP	API/TESTS/TOOLS
+backend/tests/test_quotations_phase3.py	KEEP	API/TESTS/TOOLS
+backend/tests/test_receive_delivery_validation.py	KEEP	API/TESTS/TOOLS
+backend/tests/test_session_revocation.py	KEEP	API/TESTS/TOOLS
+backend/tests/test_staff_session_invalidation.py	KEEP	API/TESTS/TOOLS
+backend/tests/test_staging_configuration.py	KEEP	API/TESTS/TOOLS
+backend/tests/test_tracking.py	KEEP	API/TESTS/TOOLS
+backend/tools/add_pdf_products.py	KEEP	API/TESTS/TOOLS
+backend/tools/audit_batch_integrity.py	KEEP	API/TESTS/TOOLS
+backend/tools/audit_catalog_readonly.py	KEEP	API/TESTS/TOOLS
+backend/tools/browser_qa_server.py	KEEP	API/TESTS/TOOLS
+backend/tools/build_brochure_manifest.py	KEEP	API/TESTS/TOOLS
+backend/tools/configure_local.py	KEEP	API/TESTS/TOOLS
+backend/tools/create_local_test_accounts.py	KEEP	API/TESTS/TOOLS
+backend/tools/dry_run_brochure_mapping.py	KEEP	API/TESTS/TOOLS
+backend/tools/initialize_staging.py	KEEP	API/TESTS/TOOLS
+backend/tools/local_target.py	KEEP	API/TESTS/TOOLS
+backend/tools/prepare_brochure_review.py	KEEP	API/TESTS/TOOLS
+backend/tools/preview_brochure.py	KEEP	API/TESTS/TOOLS
+backend/tools/review_brochure.py	KEEP	API/TESTS/TOOLS
+backend/tools/setup_local_catalog.py	KEEP	API/TESTS/TOOLS
+backend/tools/setup_local_empty.py	KEEP	API/TESTS/TOOLS
+backend/utils/__init__.py	KEEP	API/TESTS/TOOLS
+backend/utils/deployment.py	KEEP	API/TESTS/TOOLS
+backend/utils/email.py	KEEP	API/TESTS/TOOLS
+backend/utils/security.py	KEEP	API/TESTS/TOOLS
+backend/utils/test_configuration.py	KEEP	API/TESTS/TOOLS
+css/styles.css	SAFE TO DELETE	REMOVED: owner-confirmed retired static implementation; active apps independent
+docs/CONTINUED-DEVELOPMENT-REPORT.md	KEEP	SOURCE/EVIDENCE
+docs/DATABASE-CLEANUP-PROPOSAL.md	KEEP	SOURCE/EVIDENCE
+docs/FINAL-CLEANUP-FILES.tsv	KEEP	SOURCE/EVIDENCE
+docs/FINAL-CLEANUP-REPORT.md	KEEP	SOURCE/EVIDENCE
+docs/FINAL-DATABASE-CANDIDATES.csv	KEEP	SOURCE/EVIDENCE
+docs/GITHUB-REVIEW-CHECKLIST.md	KEEP	SOURCE/EVIDENCE
+docs/LEGACY-CLEANUP-AUDIT.md	KEEP	SOURCE/EVIDENCE
+docs/LOCAL-COMMIT-REVIEW.md	KEEP	SOURCE/EVIDENCE
+docs/LOCAL-SETUP-REPORT.md	KEEP	SOURCE/EVIDENCE
+docs/LOCAL-UAT-REPORT.md	KEEP	SOURCE/EVIDENCE
+docs/README.md	KEEP	SOURCE/EVIDENCE
+docs/RECOVERY-VERIFICATION-REPORT.md	KEEP	SOURCE/EVIDENCE
+docs/REPOSITORY-CLEANUP-REPORT.md	KEEP	SOURCE/EVIDENCE
+docs/STAGING-DEPLOYMENT-PLAN.md	KEEP	SOURCE/EVIDENCE
+docs/brochure/CORE_PRODUCTS_INTEGRATION_REPORT.md	KEEP	SOURCE/EVIDENCE
+docs/brochure/Core Product A5 (2).pdf	KEEP	SOURCE/EVIDENCE
+docs/brochure/DEV_APPROVAL_PROCEDURE.md	KEEP	SOURCE/EVIDENCE
+docs/brochure/MANIFEST_REVIEW.md	KEEP	SOURCE/EVIDENCE
+docs/brochure/SOURCE_REVIEW.md	KEEP	SOURCE/EVIDENCE
+docs/brochure/STAFF_APPROVAL_WORKFLOW_REPORT.md	KEEP	SOURCE/EVIDENCE
+docs/brochure/catalog-match-review.json	KEEP	SOURCE/EVIDENCE
+docs/brochure/images/alpha-care-adult-diaper.png	KEEP	SOURCE/EVIDENCE
+docs/brochure/images/alpha-care-underpads-front.png	KEEP	SOURCE/EVIDENCE
+docs/brochure/images/alpha-care-underpads-side.png	KEEP	SOURCE/EVIDENCE
+docs/brochure/images/alphashot.png	KEEP	SOURCE/EVIDENCE
+docs/brochure/images/autofusion.png	KEEP	SOURCE/EVIDENCE
+docs/brochure/images/blood-administration.png	KEEP	SOURCE/EVIDENCE
+docs/brochure/images/glucoseth-kit.png	KEEP	SOURCE/EVIDENCE
+docs/brochure/images/haemofusor.png	KEEP	SOURCE/EVIDENCE
+docs/brochure/images/irasafety-syringe.png	KEEP	SOURCE/EVIDENCE
+docs/brochure/images/microfusion.png	KEEP	SOURCE/EVIDENCE
+docs/brochure/images/oncofusion.png	KEEP	SOURCE/EVIDENCE
+docs/brochure/images/photofusion.png	KEEP	SOURCE/EVIDENCE
+docs/brochure/images/polycan-safety.png	KEEP	SOURCE/EVIDENCE
+docs/brochure/images/polyflex.png	KEEP	SOURCE/EVIDENCE
+docs/brochure/images/polyflon.png	KEEP	SOURCE/EVIDENCE
+docs/brochure/images/polysafety.png	KEEP	SOURCE/EVIDENCE
+docs/brochure/images/polyspike-safety-valve.png	KEEP	SOURCE/EVIDENCE
+docs/brochure/images/polyspike-snap-fit.png	KEEP	SOURCE/EVIDENCE
+docs/brochure/images/polyvol.png	KEEP	SOURCE/EVIDENCE
+docs/brochure/images/polywin-safety.png	KEEP	SOURCE/EVIDENCE
+docs/brochure/import-manifest.json	KEEP	SOURCE/EVIDENCE
+docs/brochure/pdf-product-image-review.json	KEEP	SOURCE/EVIDENCE
+docs/brochure/review/page-01.png	KEEP	SOURCE/EVIDENCE
+docs/brochure/review/page-01.txt	KEEP	SOURCE/EVIDENCE
+docs/brochure/review/page-02.png	KEEP	SOURCE/EVIDENCE
+docs/brochure/review/page-02.txt	KEEP	SOURCE/EVIDENCE
+docs/brochure/review/page-03.png	KEEP	SOURCE/EVIDENCE
+docs/brochure/review/page-03.txt	KEEP	SOURCE/EVIDENCE
+docs/brochure/review/page-04.png	KEEP	SOURCE/EVIDENCE
+docs/brochure/review/page-04.txt	KEEP	SOURCE/EVIDENCE
+docs/brochure/review/page-05.png	KEEP	SOURCE/EVIDENCE
+docs/brochure/review/page-05.txt	KEEP	SOURCE/EVIDENCE
+docs/brochure/review/page-06.png	KEEP	SOURCE/EVIDENCE
+docs/brochure/review/page-06.txt	KEEP	SOURCE/EVIDENCE
+docs/brochure/review/page-07.png	KEEP	SOURCE/EVIDENCE
+docs/brochure/review/page-07.txt	KEEP	SOURCE/EVIDENCE
+docs/brochure/review/page-08.png	KEEP	SOURCE/EVIDENCE
+docs/brochure/review/page-08.txt	KEEP	SOURCE/EVIDENCE
+docs/brochure/review/page-09.png	KEEP	SOURCE/EVIDENCE
+docs/brochure/review/page-09.txt	KEEP	SOURCE/EVIDENCE
+docs/brochure/review/page-10.png	KEEP	SOURCE/EVIDENCE
+docs/brochure/review/page-10.txt	KEEP	SOURCE/EVIDENCE
+docs/brochure/review/page-11-tables.png	KEEP	SOURCE/EVIDENCE
+docs/brochure/review/page-11.png	KEEP	SOURCE/EVIDENCE
+docs/brochure/review/page-11.txt	KEEP	SOURCE/EVIDENCE
+docs/brochure/review/page-12.png	KEEP	SOURCE/EVIDENCE
+docs/brochure/review/page-12.txt	KEEP	SOURCE/EVIDENCE
+docs/brochure/review/page-13.png	KEEP	SOURCE/EVIDENCE
+docs/brochure/review/page-13.txt	KEEP	SOURCE/EVIDENCE
+docs/brochure/review/page-14.png	KEEP	SOURCE/EVIDENCE
+docs/brochure/review/page-14.txt	KEEP	SOURCE/EVIDENCE
+docs/brochure/review/page-15.png	KEEP	SOURCE/EVIDENCE
+docs/brochure/review/page-15.txt	KEEP	SOURCE/EVIDENCE
+docs/brochure/review/source.json	KEEP	SOURCE/EVIDENCE
+docs/brochure/reviewed-candidates.json	KEEP	SOURCE/EVIDENCE
+docs/brochure/staff-mapping-template.csv	KEEP	SOURCE/EVIDENCE
+docs/final-commit-verification/STAGING-MANIFEST.json	KEEP	SOURCE/EVIDENCE
+docs/final-commit-verification/browser-uat-results.json	KEEP	SOURCE/EVIDENCE
+docs/final-commit-verification/verification-summary.json	KEEP	SOURCE/EVIDENCE
+docs/history/DEVELOPMENT-PHASE1-3-README.md	KEEP	SOURCE/EVIDENCE
+docs/pdf-products/EXISTING-PRODUCTS-PROCEDURE.md	KEEP	SOURCE/EVIDENCE
+docs/pdf-products/INTEGRATION-REPORT.md	KEEP	SOURCE/EVIDENCE
+docs/pdf-products/NEXT-BATCH-APPROVAL.md	KEEP	SOURCE/EVIDENCE
+docs/pdf-products/dev-first-batch-dry-run.json	KEEP	SOURCE/EVIDENCE
+docs/pdf-products/dev-next-batch-dry-run.json	KEEP	SOURCE/EVIDENCE
+docs/pdf-products/remaining-114-dry-run.json	KEEP	SOURCE/EVIDENCE
+docs/pdf-products/remaining-114-import-results.json	KEEP	SOURCE/EVIDENCE
+docs/pdf-products/source-clear-products.csv	KEEP	SOURCE/EVIDENCE
+docs/pdf-products/verification/browser-uat-results.json	KEEP	SOURCE/EVIDENCE
+docs/pdf-products/verification/data-safety.json	KEEP	SOURCE/EVIDENCE
+docs/pdf-products/verification/files-changed.json	KEEP	SOURCE/EVIDENCE
+docs/pdf-products/verification/final-complete/browser-uat-results.json	KEEP	SOURCE/EVIDENCE
+docs/pdf-products/verification/final-model-check/browser-uat-results.json	KEEP	SOURCE/EVIDENCE
+docs/pdf-products/verification/final/browser-uat-results.json	KEEP	SOURCE/EVIDENCE
+docs/product-images/REPORT.md	KEEP	SOURCE/EVIDENCE
+docs/product-images/candidates/rapiquick-dengue-igg-igm.webp	KEEP	SOURCE/EVIDENCE
+docs/product-images/candidates/rapiquick-hbsag-label-review.webp	KEEP	SOURCE/EVIDENCE
+docs/product-images/image-audit-and-plan.json	KEEP	SOURCE/EVIDENCE
+docs/product-images/image-update-results.json	KEEP	SOURCE/EVIDENCE
+docs/product-images/verification/backend-regression.txt	KEEP	SOURCE/EVIDENCE
+docs/product-images/verification/change-audit.json	KEEP	SOURCE/EVIDENCE
+docs/product-ui-cleanup/REPORT.md	KEEP	SOURCE/EVIDENCE
+docs/product-ui-cleanup/image-candidates/alpha-care-adult-diaper.webp	KEEP	SOURCE/EVIDENCE
+docs/product-ui-cleanup/image-candidates/alpha-care-underpads-front.webp	KEEP	SOURCE/EVIDENCE
+docs/product-ui-cleanup/image-candidates/alpha-care-underpads-side.webp	KEEP	SOURCE/EVIDENCE
+docs/product-ui-cleanup/image-mapping-proposal.json	KEEP	SOURCE/EVIDENCE
+docs/product-ui-cleanup/verification/browser-uat-results.json	KEEP	SOURCE/EVIDENCE
+docs/product-ui-cleanup/verification/change-audit.json	KEEP	SOURCE/EVIDENCE
+docs/product-ui-cleanup/verification/complete/browser-uat-results.json	KEEP	SOURCE/EVIDENCE
+docs/product-ui-cleanup/verification/final-complete/browser-uat-results.json	KEEP	SOURCE/EVIDENCE
+docs/product-ui-cleanup/verification/final/browser-uat-results.json	KEEP	SOURCE/EVIDENCE
+docs/product-ui-cleanup/verification/final/mobile-live-checks.json	KEEP	SOURCE/EVIDENCE
+docs/repository-cleanup-verification/browser-uat-results.json	KEEP	SOURCE/EVIDENCE
+docs/repository-cleanup-verification/dependency-classification.json	KEEP	SOURCE/EVIDENCE
+docs/repository-cleanup-verification/preservation.json	KEEP	SOURCE/EVIDENCE
+docs/staging/backend.env.example	KEEP	SOURCE/EVIDENCE
+docs/staging/dashboard.env.example	KEEP	SOURCE/EVIDENCE
+docs/staging/recovery-verification/browser-uat-results.json	KEEP	SOURCE/EVIDENCE
+docs/staging/recovery-verification/mobile-uat.png	KEEP	SOURCE/EVIDENCE
+docs/staging/storefront.env.example	KEEP	SOURCE/EVIDENCE
+docs/uat/browser-uat-results.json	KEEP	SOURCE/EVIDENCE
+frontend/.env.example	KEEP	DASHBOARD
+frontend/.gitignore	KEEP	DASHBOARD
+frontend/README.md	KEEP	DASHBOARD
+frontend/ReceiveDelivery.tsx	KEEP	DASHBOARD
+frontend/index.html	KEEP	DASHBOARD
+frontend/package-lock.json	KEEP	DASHBOARD
+frontend/package.json	KEEP	DASHBOARD
+frontend/receive-delivery.css	KEEP	DASHBOARD
+frontend/src/App.tsx	KEEP	DASHBOARD
+frontend/src/BrochureReview.tsx	KEEP	DASHBOARD
+frontend/src/CommunicationRequests.tsx	KEEP	DASHBOARD
+frontend/src/InquiryDecision.tsx	KEEP	DASHBOARD
+frontend/src/InventoryAlerts.tsx	KEEP	DASHBOARD
+frontend/src/Invoices.tsx	KEEP	DASHBOARD
+frontend/src/ProductCatalog.tsx	KEEP	DASHBOARD
+frontend/src/ProductEditor.tsx	KEEP	DASHBOARD
+frontend/src/Quotations.tsx	KEEP	DASHBOARD
+frontend/src/Reports.tsx	KEEP	DASHBOARD
+frontend/src/StorefrontSettings.tsx	KEEP	DASHBOARD
+frontend/src/SupportChat.tsx	KEEP	DASHBOARD
+frontend/src/api-url.ts	KEEP	DASHBOARD
+frontend/src/api.ts	KEEP	DASHBOARD
+frontend/src/brochure-mapping.ts	KEEP	DASHBOARD
+frontend/src/brochure-review.css	KEEP	DASHBOARD
+frontend/src/inquiry-decision.css	KEEP	DASHBOARD
+frontend/src/inventory-alerts.css	KEEP	DASHBOARD
+frontend/src/invoices.css	KEEP	DASHBOARD
+frontend/src/main.tsx	KEEP	DASHBOARD
+frontend/src/product-catalog.css	KEEP	DASHBOARD
+frontend/src/product-editor.css	KEEP	DASHBOARD
+frontend/src/reports.css	KEEP	DASHBOARD
+frontend/src/styles.css	KEEP	DASHBOARD
+frontend/src/support.css	KEEP	DASHBOARD
+frontend/src/vite-env.d.ts	KEEP	DASHBOARD
+frontend/tests/brochure-mapping.mjs	KEEP	DASHBOARD
+frontend/tests/deployment-config.mjs	KEEP	DASHBOARD
+frontend/tsconfig.json	KEEP	DASHBOARD
+frontend/vercel.json	KEEP	DASHBOARD
+frontend/vite.config.ts	KEEP	DASHBOARD
+js/admin.js	SAFE TO DELETE	REMOVED: owner-confirmed retired static implementation; active apps independent
+js/api.js	SAFE TO DELETE	REMOVED: owner-confirmed retired static implementation; active apps independent
+js/config.js	SAFE TO DELETE	REMOVED: owner-confirmed retired static implementation; active apps independent
+js/mock-backend.js	SAFE TO DELETE	REMOVED: owner-confirmed retired static implementation; active apps independent
+legacy-storefront/data.js	SAFE TO DELETE	REMOVED: owner-confirmed retired static implementation; active apps independent
+scripts/setup-local.ps1	KEEP	HANDOVER/CONFIG
+site/admin.html	SAFE TO DELETE	REMOVED: owner-confirmed retired static implementation; active apps independent
+site/assets/ceo.png	SAFE TO DELETE	REMOVED: owner-confirmed retired static implementation; active apps independent
+site/assets/iso_logo.png	SAFE TO DELETE	REMOVED: owner-confirmed retired static implementation; active apps independent
+site/assets/logo-mark.png	SAFE TO DELETE	REMOVED: owner-confirmed retired static implementation; active apps independent
+site/assets/logo.png	SAFE TO DELETE	REMOVED: owner-confirmed retired static implementation; active apps independent
+site/css/styles.css	SAFE TO DELETE	REMOVED: owner-confirmed retired static implementation; active apps independent
+site/index.html	SAFE TO DELETE	REMOVED: owner-confirmed retired static implementation; active apps independent
+site/js/admin.js	SAFE TO DELETE	REMOVED: owner-confirmed retired static implementation; active apps independent
+site/js/api.js	SAFE TO DELETE	REMOVED: owner-confirmed retired static implementation; active apps independent
+site/js/config.js	SAFE TO DELETE	REMOVED: owner-confirmed retired static implementation; active apps independent
+site/js/mock-backend.js	SAFE TO DELETE	REMOVED: owner-confirmed retired static implementation; active apps independent
+site/static/ceo-BVFsIQ7U.png	SAFE TO DELETE	REMOVED: owner-confirmed retired static implementation; active apps independent
+site/static/index-CFDRxSQq.css	SAFE TO DELETE	REMOVED: owner-confirmed retired static implementation; active apps independent
+site/static/index-CmN22FRi.js	SAFE TO DELETE	REMOVED: owner-confirmed retired static implementation; active apps independent
+site/static/iso_logo-DFPdTY5H.png	SAFE TO DELETE	REMOVED: owner-confirmed retired static implementation; active apps independent
+site/static/logo-mark-CjJmYcjR.png	SAFE TO DELETE	REMOVED: owner-confirmed retired static implementation; active apps independent
+storefront-next/.env.example	KEEP	NEXT
+storefront-next/.gitignore	KEEP	NEXT
+storefront-next/README.md	KEEP	NEXT
+storefront-next/app/@modal/(.)products/[slug]/page.tsx	KEEP	NEXT
+storefront-next/app/@modal/[...catchAll]/page.tsx	KEEP	NEXT
+storefront-next/app/@modal/default.tsx	KEEP	NEXT
+storefront-next/app/about/page.tsx	KEEP	NEXT
+storefront-next/app/api/quotations/route.ts	KEEP	NEXT
+storefront-next/app/api/tracking/route.ts	KEEP	NEXT
+storefront-next/app/cart/page.tsx	KEEP	NEXT
+storefront-next/app/contact/page.tsx	KEEP	NEXT
+storefront-next/app/globals.css	KEEP	NEXT
+storefront-next/app/layout.tsx	KEEP	NEXT
+storefront-next/app/leadership/page.tsx	KEEP	NEXT
+storefront-next/app/mission-vision/page.tsx	KEEP	NEXT
+storefront-next/app/page.tsx	KEEP	NEXT
+storefront-next/app/products/[slug]/page.tsx	KEEP	NEXT
+storefront-next/app/products/page.tsx	KEEP	NEXT
+storefront-next/app/quotation/success/page.tsx	KEEP	NEXT
+storefront-next/app/track-order/page.tsx	KEEP	NEXT
+storefront-next/components/CartDrawer.tsx	KEEP	NEXT
+storefront-next/components/CartPageClient.tsx	KEEP	NEXT
+storefront-next/components/CartProductImage.tsx	KEEP	NEXT
+storefront-next/components/CartProvider.tsx	KEEP	NEXT
+storefront-next/components/CartShell.tsx	KEEP	NEXT
+storefront-next/components/CatalogClient.tsx	KEEP	NEXT
+storefront-next/components/ContactForm.tsx	KEEP	NEXT
+storefront-next/components/EcosystemMarquee.tsx	KEEP	NEXT
+storefront-next/components/FloatingActions.tsx	KEEP	NEXT
+storefront-next/components/PageIntro.tsx	KEEP	NEXT
+storefront-next/components/ProductDetail.tsx	KEEP	NEXT
+storefront-next/components/ProductGallery.tsx	KEEP	NEXT
+storefront-next/components/ProductModal.tsx	KEEP	NEXT
+storefront-next/components/Reveal.tsx	KEEP	NEXT
+storefront-next/components/SiteFooter.tsx	KEEP	NEXT
+storefront-next/components/SiteHeader.tsx	KEEP	NEXT
+storefront-next/components/TrackOrder.tsx	KEEP	NEXT
+storefront-next/docs/CONTENT_PROVENANCE.md	KEEP	NEXT
+storefront-next/docs/ORDER_INQUIRIES.md	KEEP	NEXT
+storefront-next/docs/PHASE2_API_CONTRACT.md	KEEP	NEXT
+storefront-next/docs/README.md	KEEP	NEXT
+storefront-next/docs/UX_REFINEMENT_AND_NEXT_STEPS.md	KEEP	NEXT
+storefront-next/lib/catalog.ts	KEEP	NEXT
+storefront-next/lib/content.ts	KEEP	NEXT
+storefront-next/lib/inquiry-submission.ts	KEEP	NEXT
+storefront-next/lib/partners.ts	KEEP	NEXT
+storefront-next/next-env.d.ts	KEEP	NEXT
+storefront-next/next.config.mjs	KEEP	NEXT
+storefront-next/package-lock.json	KEEP	NEXT
+storefront-next/package.json	KEEP	NEXT
+storefront-next/postcss.config.mjs	KEEP	NEXT
+storefront-next/public/brand/ceo.png	KEEP	NEXT
+storefront-next/public/brand/logo-mark.png	KEEP	NEXT
+storefront-next/public/brand/logo.png	KEEP	NEXT
+storefront-next/public/partners/README.md	KEEP	NEXT
+storefront-next/tests/browser-e2e.mjs	KEEP	NEXT
+storefront-next/tests/catalog-errors.mjs	KEEP	NEXT
+storefront-next/tests/catalog-pagination.mjs	KEEP	NEXT
+storefront-next/tests/deployment-config.mjs	KEEP	NEXT
+storefront-next/tests/gallery-interactions.mjs	KEEP	NEXT
+storefront-next/tests/image-pipeline.mjs	KEEP	NEXT
+storefront-next/tests/inquiry-retries.mjs	KEEP	NEXT
+storefront-next/tests/local-uat.mjs	KEEP	NEXT
+storefront-next/tests/source-smoke.mjs	KEEP	NEXT
+storefront-next/tests/tracking-proxy.mjs	KEEP	NEXT
+storefront-next/tests/typescript-syntax.mjs	KEEP	NEXT
+storefront-next/tests/ui-refinement.mjs	KEEP	NEXT
+storefront-next/tsconfig.json	KEEP	NEXT
+storefront-next/vercel.json	KEEP	NEXT
+storefront/.gitignore	SAFE TO DELETE	REMOVED: owner-confirmed retired static implementation; active apps independent
+storefront/.oxlintrc.json	SAFE TO DELETE	REMOVED: owner-confirmed retired static implementation; active apps independent
+storefront/README.md	SAFE TO DELETE	REMOVED: approved unchanged generic template documentation
+storefront/index.html	SAFE TO DELETE	REMOVED: owner-confirmed retired static implementation; active apps independent
+storefront/package-lock.json	SAFE TO DELETE	REMOVED: owner-confirmed retired static implementation; active apps independent
+storefront/package.json	SAFE TO DELETE	REMOVED: owner-confirmed retired static implementation; active apps independent
+storefront/scripts/copy-admin.mjs	SAFE TO DELETE	REMOVED: owner-confirmed retired static implementation; active apps independent
+storefront/src/App.jsx	SAFE TO DELETE	REMOVED: owner-confirmed retired static implementation; active apps independent
+storefront/src/api.js	SAFE TO DELETE	REMOVED: owner-confirmed retired static implementation; active apps independent
+storefront/src/assets/ceo.png	SAFE TO DELETE	REMOVED: owner-confirmed retired static implementation; active apps independent
+storefront/src/assets/iso_logo.png	SAFE TO DELETE	REMOVED: owner-confirmed retired static implementation; active apps independent
+storefront/src/assets/logo-mark.png	SAFE TO DELETE	REMOVED: owner-confirmed retired static implementation; active apps independent
+storefront/src/assets/logo.png	SAFE TO DELETE	REMOVED: owner-confirmed retired static implementation; active apps independent
+storefront/src/components/CartDrawer.jsx	SAFE TO DELETE	REMOVED: owner-confirmed retired static implementation; active apps independent
+storefront/src/components/Footer.jsx	SAFE TO DELETE	REMOVED: owner-confirmed retired static implementation; active apps independent
+storefront/src/components/Header.jsx	SAFE TO DELETE	REMOVED: owner-confirmed retired static implementation; active apps independent
+storefront/src/components/Layout.jsx	SAFE TO DELETE	REMOVED: owner-confirmed retired static implementation; active apps independent
+storefront/src/components/PageHero.jsx	SAFE TO DELETE	REMOVED: owner-confirmed retired static implementation; active apps independent
+storefront/src/components/Pagination.jsx	SAFE TO DELETE	REMOVED: owner-confirmed retired static implementation; active apps independent
+storefront/src/components/ProductModal.jsx	SAFE TO DELETE	REMOVED: owner-confirmed retired static implementation; active apps independent
+storefront/src/config.js	SAFE TO DELETE	REMOVED: owner-confirmed retired static implementation; active apps independent
+storefront/src/context/AppContext.jsx	SAFE TO DELETE	REMOVED: owner-confirmed retired static implementation; active apps independent
+storefront/src/data.js	SAFE TO DELETE	REMOVED: owner-confirmed retired static implementation; active apps independent
+storefront/src/main.jsx	SAFE TO DELETE	REMOVED: owner-confirmed retired static implementation; active apps independent
+storefront/src/mock-backend.js	SAFE TO DELETE	REMOVED: owner-confirmed retired static implementation; active apps independent
+storefront/src/pages/About.jsx	SAFE TO DELETE	REMOVED: owner-confirmed retired static implementation; active apps independent
+storefront/src/pages/Catalog.jsx	SAFE TO DELETE	REMOVED: owner-confirmed retired static implementation; active apps independent
+storefront/src/pages/Contact.jsx	SAFE TO DELETE	REMOVED: owner-confirmed retired static implementation; active apps independent
+storefront/src/pages/Home.jsx	SAFE TO DELETE	REMOVED: owner-confirmed retired static implementation; active apps independent
+storefront/src/pages/Leadership.jsx	SAFE TO DELETE	REMOVED: owner-confirmed retired static implementation; active apps independent
+storefront/src/pages/Locations.jsx	SAFE TO DELETE	REMOVED: owner-confirmed retired static implementation; active apps independent
+storefront/src/pages/Mission.jsx	SAFE TO DELETE	REMOVED: owner-confirmed retired static implementation; active apps independent
+storefront/src/styles.css	SAFE TO DELETE	REMOVED: owner-confirmed retired static implementation; active apps independent
+storefront/vite.config.js	SAFE TO DELETE	REMOVED: owner-confirmed retired static implementation; active apps independent
+docs/FINAL-CLEANUP-VERIFICATION.json	KEEP	SOURCE/EVIDENCE
+docs/company-source/iso_logo.png	KEEP	Original company graphic preserved unchanged as reference media; not a certification claim
