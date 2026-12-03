@@ -11,10 +11,13 @@ import bcrypt
 import jwt
 from flask import request, jsonify, g
 from pymongo import ReturnDocument
+from pymongo.read_concern import ReadConcern
+from pymongo.write_concern import WriteConcern
 
 from config import Config
 from extensions import db
 from realtime import emit_session_log
+from utils.account_status import account_active
 
 
 def hash_password(plain_password: str) -> str:
@@ -34,6 +37,8 @@ def check_password(plain_password: str, password_hash: str) -> bool:
 
 def issue_token(user: dict):
     """Return (token, jti) and open the audited login session."""
+    if not account_active(user):
+        raise ValueError('Inactive, disabled, deleted or pending accounts cannot receive a session.')
     now = datetime.now(timezone.utc)
     jti = uuid.uuid4().hex
     payload = {
@@ -42,6 +47,7 @@ def issue_token(user: dict):
         "name": user.get("name", ""),
         "role": user["role"],
         "jti": jti,
+        "auth_version": user.get('auth_version', 0),
         "iat": now,
         "exp": now + timedelta(hours=Config.JWT_EXPIRES_HOURS),
     }
@@ -60,7 +66,19 @@ def issue_token(user: dict):
         "ip": request.remote_addr,
         "user_agent": request.headers.get("User-Agent", ""),
     }
-    db.sessions.insert_one(session_doc)
+    # Serialize issuance with password recovery, deactivation and revocation.
+    # Never upgrade a password verified against an earlier account generation.
+    from modules.accounts.service import AccountService, AccountProblem
+    service = AccountService(db, '', None)
+    def issue(session):
+        service.lock(session)
+        current = db.users.find_one({'_id': user['_id']}, session=session)
+        if (not account_active(current) or current.get('password_hash') != user.get('password_hash')
+                or current.get('auth_version', 0) != user.get('auth_version', 0)
+                or current.get('role') != user.get('role') or current.get('email') != user.get('email')):
+            raise AccountProblem('Credentials changed. Please sign in again.', 401)
+        db.sessions.insert_one(dict(session_doc), session=session)
+    service.transaction(issue)
     session_doc.pop("_id", None)
     emit_session_log(session_doc)
 
@@ -100,13 +118,20 @@ def decode_token(token: str) -> dict:
     return jwt.decode(token, Config.JWT_SECRET, algorithms=["HS256"])
 
 
-def authenticate_token(token: str, allowed_roles=None):
+def authenticate_token(token: str, allowed_roles=None, mongo_session=None):
     """
     Validate JWT signature/expiry and confirm the matching session is still
     active. Returns (payload, None) or (None, (message, status_code)).
     """
     if not token:
         return None, ("Missing authentication token.", 401)
+
+    # Session and account must come from the same snapshot. A revoke followed
+    # by reactivation must never combine an old session with a new account.
+    if mongo_session is None:
+        with db.client.start_session() as session:
+            return session.with_transaction(lambda s: authenticate_token(token, allowed_roles, s),
+                read_concern=ReadConcern('snapshot'), write_concern=WriteConcern('majority'))
 
     try:
         payload = decode_token(token)
@@ -121,9 +146,10 @@ def authenticate_token(token: str, allowed_roles=None):
 
     session = db.sessions.find_one(
         {"jti": jti, "logout_at": None},
-        {"role": 1, "user_email": 1},
+        {"role": 1, "user_email": 1, "revoked": 1},
+        session=mongo_session,
     )
-    if not session:
+    if not session or session.get('revoked') is True:
         return None, ("Session is no longer active. Please sign in again.", 401)
 
     # The role in the active session must still match the signed token.
@@ -135,13 +161,16 @@ def authenticate_token(token: str, allowed_roles=None):
     # user record, including the immutable MongoDB identity (not email alone).
     user = db.users.find_one(
         {"email": session.get("user_email")},
-        {"_id": 1, "role": 1, "email": 1, "is_active": 1},
+        {"_id": 1, "role": 1, "email": 1, "is_active": 1, "status": 1, "disabled": 1,
+         "deleted_at": 1, "deleted": 1, "activation_pending": 1, "auth_version": 1},
+        session=mongo_session,
     )
     if (
         not user
         or str(user["_id"]) != str(payload.get("sub"))
         or user.get("email") != payload.get("email")
-        or user.get("is_active") is False
+        or not account_active(user)
+        or user.get('auth_version', 0) != payload.get('auth_version', 0)
     ):
         return None, ("Account is no longer active. Please sign in again.", 401)
 

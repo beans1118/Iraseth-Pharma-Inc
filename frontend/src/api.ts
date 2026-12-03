@@ -1,4 +1,5 @@
 import {resolveApiUrl} from './api-url';
+import {reportTechnicalFailure} from './technical-signals';
 export const apiUrl=(path:string)=>resolveApiUrl(path,import.meta.env.VITE_API_BASE_URL||'');
 export type Role = 'superadmin' | 'admin' | 'subadmin';
 export type User = { email: string; name: string; role: Role };
@@ -31,7 +32,7 @@ export async function api<T>(path: string, options: {method?: string; data?: unk
   if (options.key) headers['Idempotency-Key'] = options.key;
   let response: Response;
   try {response = await fetch(apiUrl(path), {method: options.method || 'GET', headers, body: options.data === undefined ? undefined : JSON.stringify(options.data), cache: 'no-store'});}
-  catch {throw new ApiError('Cannot connect to Flask. Check the backend URL and allowed frontend origin.', 0);}
+  catch {reportTechnicalFailure('api.unavailable');throw new ApiError('Cannot connect to Flask. Check the backend URL and allowed frontend origin.', 0);}
   const body = await response.json().catch(() => null);
   if (!response.ok) throw new ApiError((body && typeof body.error === 'string' && body.error) || `Request failed (${response.status}).`, response.status);
   return body as T;

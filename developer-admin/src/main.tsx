@@ -1,0 +1,10 @@
+import React from 'react';
+import {createRoot} from 'react-dom/client';
+import App from './App';
+import './style.css';
+import {api} from './api';
+let lastTechnicalReport=0;
+const report=()=>{if(Date.now()-lastTechnicalReport<60000)return;lastTechnicalReport=Date.now();void api('/technical-events','POST',{code:'ui.error'}).catch(()=>{})};
+window.addEventListener('error',report);
+window.addEventListener('unhandledrejection',report);
+createRoot(document.getElementById('root')!).render(<React.StrictMode><App/></React.StrictMode>);

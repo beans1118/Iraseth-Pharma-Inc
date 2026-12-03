@@ -6,6 +6,7 @@ from werkzeug.middleware.proxy_fix import ProxyFix
 from config import Config
 from extensions import db, ensure_indexes
 from routes.auth import bp as auth_bp
+from modules.accounts.routes import bp as account_activation_bp
 from routes.products import bp as products_bp
 from routes.orders import bp as orders_bp
 from routes.inventory import bp as inventory_bp
@@ -30,6 +31,9 @@ def create_app() -> Flask:
     Config.validate_production()
 
     app = Flask(__name__)
+    from modules.technical_events import TechnicalReporter
+    technical_reporter = TechnicalReporter(db)
+    app.extensions['technical_reporter'] = technical_reporter
     app.config["COMPRESS_MIN_SIZE"] = Config.COMPRESS_MIN_SIZE
     app.config["COMPRESS_MIMETYPES"] = [
         "application/json",
@@ -60,6 +64,7 @@ def create_app() -> Flask:
         check_ready(db, require_marker=True)
 
     app.register_blueprint(auth_bp)
+    app.register_blueprint(account_activation_bp)
     app.register_blueprint(products_bp)
     app.register_blueprint(orders_bp)
     app.register_blueprint(inventory_bp)
@@ -150,7 +155,33 @@ def create_app() -> Flask:
             )
         if request.path.startswith("/api/auth"):
             response.headers.setdefault("Cache-Control", "no-store")
+        if response.status_code >= 500:
+            technical_reporter.report('company_api', 'http.5xx')
+        elif response.status_code == 404 and request.url_rule is None and request.path.startswith('/api/'):
+            technical_reporter.report('company_api', 'http.404')
         return response
+
+    @app.post('/api/technical-events')
+    def technical_signal():
+        import hmac
+        import os
+        limit = client_rate_limit('technical-signals', 10)
+        if limit:
+            return limit
+        data = request.get_json(silent=True)
+        if (request.content_length and request.content_length > 512 or not isinstance(data, dict)
+                or set(data) != {'service', 'code'} or not isinstance(data.get('service'), str) or not isinstance(data.get('code'), str)):
+            return jsonify(error='Unsupported technical signal.'), 400
+        allowed = {('inventory', 'ui.error'), ('inventory', 'api.unavailable'),
+                   ('storefront', 'ui.error'), ('storefront', 'catalog.unavailable')}
+        if (data.get('service'), data.get('code')) not in allowed:
+            return jsonify(error='Unsupported technical signal.'), 400
+        key = os.environ.get('TECHNICAL_REPORTING_KEY', '')
+        signed = len(key) >= 32 and hmac.compare_digest(request.headers.get('X-Iraseth-Telemetry', ''), key)
+        if not signed and request.headers.get('Origin') not in Config.CORS_ORIGINS:
+            return jsonify(error='Untrusted technical signal origin.'), 403
+        technical_reporter.report(data['service'], data['code'])
+        return jsonify(accepted=True), 202
 
     @app.get("/api/health")
     def health():
@@ -162,6 +193,7 @@ def create_app() -> Flask:
             db.command("ping")
             return jsonify({"status": "ready", "database": "ok"})
         except Exception:
+            technical_reporter.report('mongodb', 'database.unavailable')
             app.logger.exception("Readiness database check failed")
             return jsonify({"status": "not-ready", "database": "unavailable"}), 503
 

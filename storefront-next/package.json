@@ -10,7 +10,7 @@
     "smoke": "node tests/source-smoke.mjs && node tests/ui-refinement.mjs",
     "syntax": "node tests/typescript-syntax.mjs",
     "test:inquiries": "node tests/inquiry-retries.mjs",
-    "test": "npm run smoke && npm run syntax && node tests/catalog-errors.mjs && node tests/catalog-pagination.mjs && node tests/gallery-interactions.mjs && node tests/image-pipeline.mjs && node tests/tracking-proxy.mjs && node tests/deployment-config.mjs && npm run test:inquiries",
+    "test": "npm run smoke && npm run syntax && node tests/chat-replies.mjs && node tests/catalog-errors.mjs && node tests/catalog-pagination.mjs && node tests/gallery-interactions.mjs && node tests/image-pipeline.mjs && node tests/tracking-proxy.mjs && node tests/deployment-config.mjs && npm run test:inquiries",
     "test:browser": "node tests/browser-e2e.mjs"
   },
   "dependencies": {

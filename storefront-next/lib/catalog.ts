@@ -1,4 +1,5 @@
 import {unstable_rethrow} from 'next/navigation';
+import {reportCatalogFailure} from './technical-signals';
 
 export type PublicProduct = {
   id: string;
@@ -30,7 +31,8 @@ export async function getPublicProduct(slug: string): Promise<{product: PublicPr
     return {product, connected:true};
   } catch(error) {
     unstable_rethrow(error);
-    console.error('[public catalog] Unable to load product:', error);
+    reportCatalogFailure();
+    console.error('[public catalog] Unable to load product.');
     return {product:null, connected:false};
   }
 }
@@ -71,7 +73,8 @@ export async function getPublicProducts(): Promise<CatalogResult> {
     // Let Next.js handle rendering control flow before reporting API failures.
     unstable_rethrow(error);
     // Server-side diagnostics: never expose upstream error details to visitors.
-    console.error('[public catalog] Unable to load products:', error);
+    reportCatalogFailure();
+    console.error('[public catalog] Unable to load products.');
     const message = failure === 'connection'
       ? 'The storefront could not connect to the catalog service. Please try again shortly or contact our team.'
       : failure === 'http'

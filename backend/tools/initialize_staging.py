@@ -55,26 +55,7 @@ def initialize(database, accounts, apply=False):
             assert_empty(database, names, session)
     if not apply:
         return 'Read-only checks passed. No indexes, accounts or readiness marker written.'
-
-    import bcrypt
-    documents = [{'email':a['email'].strip().lower(), 'name':a['name'].strip(), 'role':a['role'],
-                  'password_hash':bcrypt.hashpw(a['password'].encode('utf-8'), bcrypt.gensalt()).decode('utf-8')}
-                 for a in accounts]
-    # All schema writes are behind explicit --apply, outside the transaction.
-    for name in ('users', 'system_metadata'):
-        if name not in database.list_collection_names():
-            database.create_collection(name)
-    database.users.create_index('email', unique=True)
-    from modules.inventory.readiness import check_ready
-    def write(session):
-        assert_empty(database, names, session)
-        check_ready(database, require_marker=False)
-        database.users.insert_many(documents, ordered=True, session=session)
-        database.system_metadata.insert_one({'_id':'batch_mode_ready', 'approved':True,
-            'approved_at':datetime.now(timezone.utc).isoformat(), 'scope':'empty Atlas staging initialization'}, session=session)
-    with database.client.start_session() as session:
-        session.with_transaction(write)
-    return 'Created three staging staff accounts and empty-inventory readiness approval. No product or stock records created.'
+    raise ValueError('Direct staging Superadmin bootstrap is retired. Use the company-authorized Developer Portal provisioning workflow; no accounts or marker written.')
 
 
 def main():

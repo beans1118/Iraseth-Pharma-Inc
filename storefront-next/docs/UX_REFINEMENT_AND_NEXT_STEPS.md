@@ -1,5 +1,7 @@
 # Storefront UX refinement — partner logos + conversational FAQ
 
+This is a historical implementation record. The current floating Ask Iraseth conversation and local catalog verification are described in [Local catalog and chat verification](../../docs/LOCAL-CATALOG-CHAT-VERIFICATION.md). The older FAQ labels and pending-integration list below describe that earlier implementation.
+
 ## Implemented in the isolated Next.js storefront
 
 - **My Order** is now an outlined blue rounded-rectangle button with the words “My Order” inside. It has keyboard focus/hover/active styles.

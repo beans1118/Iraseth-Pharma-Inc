@@ -86,7 +86,18 @@ def test_invalid_references(client, tracked, value):
     assert client.post('/api/public/tracking', json={'reference': value}).status_code == 400
 
 
-def test_unknown_and_rate_limits(client, tracked):
+def test_unknown_and_rate_limits(client, tracked, monkeypatch):
+    # Keep the real MongoDB limiter and its assertions, but hold this test in one
+    # minute bucket so 31 requests cannot straddle a wall-clock boundary.
+    import utils.security as security
+    from datetime import datetime, timezone
+    real_bucket = security._rate_limit_bucket
+    fixed = datetime.now(timezone.utc).replace(second=10, microsecond=0)
+    def stable_bucket(scope, principal, window_seconds):
+        _, _, key = real_bucket(scope, principal, window_seconds)
+        bucket = int(fixed.timestamp()) // window_seconds
+        return fixed, bucket, key.rsplit(':', 1)[0] + ':' + str(bucket)
+    monkeypatch.setattr(security, '_rate_limit_bucket', stable_bucket)
     ref = 'RFQ-' + uuid4().hex[:12].upper()
     assert client.post('/api/public/tracking', json={'reference': ref}).status_code == 404
     for _ in range(29):

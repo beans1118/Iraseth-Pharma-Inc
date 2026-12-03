@@ -13,15 +13,23 @@ BACKEND = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BACKEND))
 from tools.setup_local_empty import run
 
-URI = 'mongodb://127.0.0.1:27028/?replicaSet=rs0'
+URI = os.environ.get('IRASETH_LOCAL_VERIFY_URI', '')
 
 
 @pytest.fixture
 def empty_db():
+    from utils.disposable_mongo import disposable_endpoint
+    import json
+    endpoint=disposable_endpoint(URI)
+    proof=Path(os.environ['IRASETH_DEVELOPER_TEST_INSTANCE']).resolve()
+    assert proof.is_relative_to(BACKEND.parent/'test-results')
+    info=json.loads(proof.read_text(encoding='utf-8-sig'))
     assert os.environ.get('IRASETH_LOCAL_VERIFY_URI') == URI
     with MongoClient(URI) as client:
         client.admin.command('ping')
-        assert client.address == ('127.0.0.1', 27028)
+        assert client.address == endpoint and info['port']==endpoint[1]
+        assert Path(client.admin.command('getCmdLineOpts')['parsed']['storage']['dbPath']).resolve()==Path(info['path']).resolve()
+        assert client.admin.command('hello')['hosts']==[f'{endpoint[0]}:{endpoint[1]}']
         database = client['iraseth_local_empty_' + uuid4().hex[:12]]
         assert not database.list_collection_names()
         yield database
@@ -47,7 +55,8 @@ def test_empty_setup_preview_apply_repeat_and_real_flask_start(empty_db):
     script = '''
 from app import app
 from extensions import db
-assert db.client.address == ('127.0.0.1', 27028)
+from utils.disposable_mongo import disposable_endpoint
+assert db.client.address == disposable_endpoint(__import__('os').environ['MONGO_URI'])
 assert db.products.count_documents({}) == 0
 client = app.test_client()
 assert client.get('/api/ready').status_code == 200

@@ -1,0 +1,2 @@
+import Link from 'next/link';
+export default function PageIntro({eyebrow,title,lead}:{eyebrow:string;title:string;lead?:string}){return <header className="page-intro"><div className="container"><nav className="page-breadcrumb" aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><span>{eyebrow}</span></nav><p className="eyebrow">{eyebrow}</p><h1>{title}</h1>{lead&&<p className="lead">{lead}</p>}</div></header>}

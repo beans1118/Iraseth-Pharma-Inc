@@ -11,6 +11,7 @@ import getpass
 import ipaddress
 import re
 import sys
+import os
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -66,10 +67,15 @@ def collect_accounts(input_fn=input, password_fn=getpass.getpass):
 def main():
     # Configuration and connection are loaded only when invoked, not when imported by tests.
     from config import Config
+    ensure_local_target(Config)
+    if (os.environ.get('IRASETH_DISPOSABLE_ACCOUNT_FIXTURES') != '1'
+            or not Config.MONGO_DB_NAME.startswith('iraseth_local_')
+            or urlsplit(Config.MONGO_URI).port != 27028):
+        raise ValueError('Direct Superadmin bootstrap is restricted to explicitly authorized disposable 27028 fixtures. Use verified developer provisioning for company accounts.')
     from extensions import db
     from utils.security import hash_password
-
-    ensure_local_target(Config)
+    if db.client.address != ('127.0.0.1', 27028):
+        raise ValueError('Refusing non-disposable account bootstrap endpoint.')
     db.command("ping")
     if db.users.count_documents({}, limit=1):
         raise ValueError("Users already exist in this database. No changes made. Use Superadmin > Team & Access.")
@@ -77,6 +83,8 @@ def main():
     print("Local development only. No products, inventory, orders, or existing accounts will be changed.")
     print(f"Target database: {Config.MONGO_DB_NAME} at local MongoDB")
     accounts = collect_accounts()
+    if any(not account['email'].endswith(('.invalid', '.test')) for account in accounts):
+        raise ValueError('Disposable fixture accounts must use reserved .invalid or .test identities; company accounts require verified invitations.')
     print("\nAccounts to create:")
     for item in accounts:
         print(f"  {item['role']:12} {item['email']}")

@@ -16,7 +16,8 @@ import hmac
 BACKEND=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(BACKEND))
 from utils.test_configuration import local_test_settings
-if os.environ.get('IRASETH_TEST_MONGO_PORT') != '27028':
+from utils.disposable_mongo import DISPOSABLE_PORTS
+if os.environ.get('IRASETH_TEST_MONGO_PORT') not in {str(port) for port in DISPOSABLE_PORTS}:
     raise RuntimeError('Browser writes require the separate disposable MongoDB instance on port 27028.')
 settings, safe_uri, safe_port = local_test_settings(BACKEND)
 for key,value in settings.items():

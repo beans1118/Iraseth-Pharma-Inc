@@ -10,9 +10,22 @@ from dotenv import dotenv_values
 
 def local_test_settings(backend):
     port = os.environ.get('IRASETH_TEST_MONGO_PORT', '27017')
-    if port not in ('27017', '27028'):
+    from utils.disposable_mongo import DISPOSABLE_PORTS
+    if port != '27017' and port not in {str(p) for p in DISPOSABLE_PORTS}:
         raise ValueError('IRASETH_TEST_MONGO_PORT must be 27017 or the disposable test port 27028.')
-    path = backend / ('.env.test.example' if port == '27028' else '.env.test')
+    path = backend / ('.env.test.example' if port != '27017' else '.env.test')
+    if port not in ('27017', '27028'):
+        import json
+        from pathlib import Path
+        from pymongo import MongoClient
+        proof = Path(os.environ['IRASETH_DEVELOPER_TEST_INSTANCE']).resolve()
+        if not proof.is_relative_to(backend.parent / 'test-results'):
+            raise ValueError('Task-owned disposable instance evidence required')
+        info = json.loads(proof.read_text(encoding='utf-8-sig'))
+        with MongoClient('mongodb://127.0.0.1:'+port, directConnection=True, serverSelectionTimeoutMS=2000) as client:
+            if (info['port'] != int(port) or Path(client.admin.command('getCmdLineOpts')['parsed']['storage']['dbPath']).resolve() != Path(info['path']).resolve()
+                    or client.admin.command('hello')['hosts'] != ['127.0.0.1:'+port]):
+                raise ValueError('Task instance storage/replica target mismatch')
     if not path.is_file():
         raise ValueError('Missing local test configuration: ' + path.name)
     settings = dict(dotenv_values(path))

@@ -83,8 +83,17 @@ def test_shell_target_override_is_refused_before_creating_files(tmp_path, monkey
 @pytest.fixture(scope='module')
 def source():
     uri = os.environ.get('IRASETH_LOCAL_VERIFY_URI')
-    if uri != 'mongodb://127.0.0.1:27028/?replicaSet=rs0':
-        pytest.fail('Explicit disposable local rs0 at port 27028 required; original MongoDB is never used.')
+    from utils.disposable_mongo import disposable_endpoint
+    from pymongo import MongoClient
+    import json
+    endpoint=disposable_endpoint(uri)
+    proof=Path(os.environ['IRASETH_DEVELOPER_TEST_INSTANCE']).resolve()
+    assert proof.is_relative_to(BACKEND.parent/'test-results')
+    info=json.loads(proof.read_text(encoding='utf-8-sig'))
+    with MongoClient(uri,directConnection=True,serverSelectionTimeoutMS=2000) as checked:
+        assert checked.address==endpoint and info['port']==endpoint[1]
+        assert Path(checked.admin.command('getCmdLineOpts')['parsed']['storage']['dbPath']).resolve()==Path(info['path']).resolve()
+        assert checked.admin.command('hello')['hosts']==[f'{endpoint[0]}:{endpoint[1]}']
     configure('iraseth_local_verify_' + uuid4().hex[:12], uri)
     return build_documents()
 
