@@ -1,64 +1,53 @@
-# Python virtual environments
-.venv/
-venv/
-
-# Python cache
-__pycache__/
-*.py[cod]
-.pytest_cache/
-
-*.tsbuildinfo
-
-# Environment variables and secrets
+# Private configuration, credentials and local runtime
 .env
 .env.*
-!.env.example
-!backend/.env.test.example
+!/.env.example
+/.local-system/
+/.iraseth-review/
+*.pem
+*.key
+*.p12
+*.pfx
 
-# Node.js dependencies and build artifacts
+# Installed dependencies and generated builds/caches
+.venv/
+venv/
 node_modules/
 dist/
 .next/
 .vercel/
-
-# Editor and operating system files
-.vscode/*
-!.vscode/settings.json
-.DS_Store
-Thumbs.db
-# Generated output and local-only files
+__pycache__/
+*.py[cod]
+*.tsbuildinfo
+.pytest_cache/
 coverage/
 htmlcov/
-*.log
+
+# External verification archives are not part of handover source
+tests/
+*_tests/
+test-results/
+playwright-report/
+/.handover-work/
+
+# Local databases, backups and generated output
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
 *.sqlite3
+*.sqlite3-*
+*.bson
+*.bson.gz
+/backend/backups/
+/dump/
+*.log
 *.bak
 *.tmp
 *.zip
 *.rar
 
-# Local database exports, backups and private key material
-*.db
-*.db-*
-*.sqlite
-*.sqlite-*
-*.sqlite3-*
-*.bson
-*.bson.gz
-*.pem
-*.key
-*.p12
-*.pfx
-/backend/backups/
-/dump/
-
-# Regenerable browser artifacts; keep source media and JSON audit summaries
-test-results/
-playwright-report/
-/docs/**/verification/**/*.png
-/docs/uat/*.png
-/docs/repository-cleanup-verification/*.png
-/docs/product-images/underpads-live-gallery.png
-/docs/final-commit-verification/*.png
-
-# Private local presentation runtime
-/.iraseth-review/
+# Editor and operating-system files
+.vscode/
+.DS_Store
+Thumbs.db

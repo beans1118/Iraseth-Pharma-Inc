@@ -6,7 +6,8 @@ and deployment-specific values do not need to live in source control.
 import os
 from dotenv import load_dotenv
 
-load_dotenv()
+if os.environ.get('IRASETH_LOCAL_SYSTEM') != '1':
+    load_dotenv()
 
 
 def _bool(value, default=False):

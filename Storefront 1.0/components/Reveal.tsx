@@ -1,3 +1,0 @@
-'use client';
-import {useEffect,useRef} from 'react';import type {ReactNode} from 'react';
-export default function Reveal({children,className='',delay=0}:{children:ReactNode;className?:string;delay?:number}){const node=useRef<HTMLDivElement>(null);useEffect(()=>{const element=node.current;if(!element||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){element.classList.add('revealed');observer.disconnect()}},{threshold:.08});observer.observe(element);return()=>observer.disconnect()},[]);return <div ref={node} className={'design-reveal '+className} style={{'--reveal-delay':Math.min(delay,.3)+'s'} as React.CSSProperties}>{children}</div>}

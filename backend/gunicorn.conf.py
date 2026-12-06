@@ -1,8 +1,8 @@
-"""Render: run from repo root so docs/brochure remains available."""
+"""Render: run from repo root so resources/brochure remains available."""
 import os
 from pathlib import Path
 
-chdir = str(Path(__file__).resolve().parent)
+chdir = str(Path(__file__).resolve().parents[1])
 bind = '0.0.0.0:' + os.getenv('PORT', '10000')
 worker_class = 'gthread'
 # Socket.IO rooms are process-local; do not scale workers without a queue.

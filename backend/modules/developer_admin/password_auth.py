@@ -120,6 +120,8 @@ class DeveloperPasswordAuth:
             self.service.lock(s)
             record = self.service.session(raw, db_session=s, touch=False)
             _, p = self.service.capability(capability, s)
+            if p.get('temporary_password_hash') and matches(p['temporary_password_hash'], password):
+                raise DeveloperProblem('Choose a permanent password different from the initial password.')
             setup = record.get('mfa_setup', {})
             if (p.get('authentication_method') != 'password_totp' or setup.get('generation') != p['generation']
                     or setup.get('capability') != token_digest(capability) or setup.get('expires', 0) <= time.time()):
@@ -130,7 +132,9 @@ class DeveloperPasswordAuth:
             self.control.developer_principals.update_one({'_id': p['_id']}, {'$set': {
                 'password_hash': hashed, 'totp_encrypted': setup['secret'], 'totp_last_counter': counter,
                 'recovery_hashes': hashes, 'status': 'active', 'email_verified': True,
-                'email_verified_at': now().isoformat(), 'password_changed_at': time.time()}}, session=s)
+                'email_verified_at': now().isoformat(), 'password_changed_at': time.time()},
+                '$unset': {'temporary_password_hash': '', 'temporary_password_expires': '',
+                           'temporary_password_used': ''}}, session=s)
             self.control.developer_capabilities.update_many({}, {'$set': {'used': True}}, session=s)
             self.control.developer_sessions.update_many({}, {'$set': {'revoked': True}, '$unset': {'mfa_setup': '', 'mfa_pending': ''}}, session=s)
             self.control.developer_password_resets.update_many({}, {'$set': {'used': True}}, session=s)
@@ -144,6 +148,8 @@ class DeveloperPasswordAuth:
             raise DeveloperProblem(GENERIC, 401)
         identity = identifier.strip().lower() if isinstance(identifier, str) and len(identifier) <= 254 else ''
         p = self.control.developer_principals.find_one({'_id': 'sole_operator'})
+        if p and p.get('status') == 'pending' and p.get('temporary_password_hash'):
+            return self.initial_password(raw, identity, password, p, purpose)
         verified = matches((p or {}).get('password_hash'), password)
         eligible = (p and p.get('status') == 'active' and p.get('email_verified') and p.get('totp_encrypted')
                     and p.get('authentication_method') == 'password_totp' and identity in (p.get('username'), p.get('recovery_email')))
@@ -162,6 +168,31 @@ class DeveloperPasswordAuth:
                 'purpose': purpose, 'expires': time.time() + 120}}}, session=s)
         self.service.transaction(write)
         return {'mfa_required': True}
+
+    def initial_password(self, raw, identity, password, principal, purpose):
+        verified = matches(principal.get('temporary_password_hash'), password)
+        if (not verified or purpose != 'login' or identity != principal.get('username')
+                or principal.get('temporary_password_used')
+                or principal.get('temporary_password_expires', 0) <= time.time()):
+            self.service.audit('authentication', 'developer.login-rejected', 'sole_operator', {'result': 'denied'})
+            raise DeveloperProblem(GENERIC, 401)
+        capability = secrets.token_urlsafe(32)
+        def write(s):
+            self.service.lock(s)
+            self.service.session(raw, db_session=s, touch=False)
+            p = self.service.principal(s, active=False)
+            if (p['generation'] != principal['generation'] or p.get('status') != 'pending'
+                    or p.get('temporary_password_used') or p.get('temporary_password_expires', 0) <= time.time()
+                    or p.get('temporary_password_hash') != principal['temporary_password_hash']):
+                raise DeveloperProblem(GENERIC, 401)
+            self.control.developer_principals.update_one({'_id': p['_id']},
+                {'$set': {'temporary_password_used': True}}, session=s)
+            self.control.developer_capabilities.insert_one({'_id': token_digest(capability),
+                'generation': p['generation'], 'environment': self.service.settings.environment,
+                'used': False, 'expires_epoch': min(time.time() + 600, p['temporary_password_expires'])}, session=s)
+            append_audit(self.control, p['subject'], 'developer.initial-password-consumed', 'sole_operator', {}, s)
+        self.service.transaction(write)
+        return {'setup_required': True, 'capability': capability}
 
     def complete(self, raw, code):
         def write(s):

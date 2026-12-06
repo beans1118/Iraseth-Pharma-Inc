@@ -74,9 +74,15 @@ def verify_authorization(settings, envelope, purpose):
     return payload, sorted(signers)
 
 
-def bootstrap(service, envelope, recovery=False, apply=False):
+def bootstrap(service, envelope, recovery=False, apply=False, temporary_password=None):
     purpose = 'developer_recovery' if recovery else 'developer_bootstrap'
     payload, signers = verify_authorization(service.settings, envelope, purpose)
+    temporary_hash = None
+    if temporary_password is not None:
+        if payload.get('authentication_method') != 'password_totp':
+            raise DeveloperProblem('Initial credentials require authorized password/TOTP enrollment.', 403)
+        from .password_auth import hash_password
+        temporary_hash = hash_password(temporary_password)
     existing = service.control.developer_principals.find_one({'_id': 'sole_operator'})
     if (not recovery and existing) or (recovery and not existing):
         raise DeveloperProblem('Duplicate initial enrollment or unavailable recovery target.', 409)
@@ -108,13 +114,20 @@ def bootstrap(service, envelope, recovery=False, apply=False):
             principal.update(name=payload['name'].strip(), username=payload['username'],
                 recovery_email=payload['recovery_email'].lower(), recovery_email_authorized=True,
                 email_verified=False, auth_version=(current or {}).get('auth_version', 0) + 1)
+            if temporary_hash:
+                principal.update(temporary_password_hash=temporary_hash,
+                    temporary_password_expires=time.time() + 600, temporary_password_used=False)
         service.control.developer_principals.replace_one({'_id': 'sole_operator'}, principal, upsert=True, session=session)
-        service.control.developer_capabilities.insert_one({'_id': hashlib.sha256(raw.encode()).hexdigest(),
-            'generation': generation, 'environment': service.settings.environment, 'used': False,
-            'expires_epoch': time.time() + 600}, session=session)
+        if not temporary_hash:
+            service.control.developer_capabilities.insert_one({'_id': hashlib.sha256(raw.encode()).hexdigest(),
+                'generation': generation, 'environment': service.settings.environment, 'used': False,
+                'expires_epoch': time.time() + 600}, session=session)
         append_audit(service.control, 'company-authorized-cli', purpose, 'sole_operator',
                      {'subject': payload['subject'], 'signers': signers, 'reference': payload['authorization_reference']}, session)
     service.transaction(write)
+    if temporary_hash:
+        return {'status': 'pending-initial-password', 'expires_in_seconds': 600,
+                'login_url': service.settings.origin + '/login', 'username': payload['username']}
     password_setup = payload.get('authentication_method') == 'password_totp'
     return {'status': 'pending-password-totp-setup' if password_setup else 'pending-two-key-enrollment',
             'enrollment_url': service.settings.origin + ('/login#setup=' if password_setup else '/#enroll=') + raw,

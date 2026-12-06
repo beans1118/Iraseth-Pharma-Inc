@@ -9,7 +9,7 @@ import unicodedata
 from modules.brochure.assessment import assess
 from modules.product_metadata import TEMP_ID_PREFIX, PENDING_UNIT
 
-FOLDER = Path(__file__).resolve().parents[3] / 'docs' / 'brochure'
+FOLDER = Path(__file__).resolve().parents[3] / 'resources' / 'brochure'
 
 
 def provisional_product_id(manifest, candidate):

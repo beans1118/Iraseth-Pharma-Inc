@@ -11,7 +11,7 @@ from pymongo.errors import DuplicateKeyError, OperationFailure
 from extensions import db
 from modules.product_metadata import identity_pending, IDENTITY_REQUIRED
 
-# Persisted order lifecycle supported by this module (legacy values live in routes.orders).
+# Persisted order lifecycle supported by this module (legacy values live in api.company.orders).
 ORDER_STATUSES = ('Pending', 'Approved', 'Fulfilled', 'Cancelled')
 
 

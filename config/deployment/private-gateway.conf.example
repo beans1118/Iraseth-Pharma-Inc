@@ -1,0 +1,19 @@
+# Deployment outline ONLY; approved provider/domain/cert/network rules required.
+# Public access to Flask:5022 must be blocked; Flask binds only loopback.
+# The gateway must verify the named operator and issue short-lived RS256 JWTs
+# with approved issuer/sub, aud=iraseth-developer-api, integer iat/exp,
+# a fresh one-use jti (16-200 chars, <=60 seconds), method and exact path.
+# Issue a new assertion for every upstream request, including retries.
+location /developer-api/ {
+    auth_request /_approved_private_identity_gateway;
+    auth_request_set $verified_assertion $upstream_http_x_iraseth_gateway;
+    proxy_set_header X-Iraseth-Gateway $verified_assertion;
+    proxy_pass http://127.0.0.1:5022;
+}
+# Implement the internal auth_request location with the selected private access
+# provider. Never copy an incoming client header as a verified identity.
+# Static portal response security headers after a reviewed production build:
+# Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self';
+#   connect-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'
+# Referrer-Policy: no-referrer
+# Strict-Transport-Security: max-age=31536000; includeSubDomains
