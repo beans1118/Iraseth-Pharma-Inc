@@ -5,12 +5,11 @@ import Quotations from './Quotations';
 import {InventoryAlertsPage} from './InventoryAlerts';
 import {AnalyticsReports,TransactionReports} from './Reports';
 import {Invoices} from './Invoices';
-import {StaffSupportInbox} from './SupportChat';
 import {useCallback, useEffect, useMemo, useState, type FormEvent, type ReactNode} from 'react';
 import {AlertCircle, ChevronDown, FileText, BarChart3, ArrowRight, ArrowUpRight, Boxes, CalendarClock, CheckCircle2, ClipboardList, FileClock, LayoutDashboard, LogOut, Menu, Package, Plus, RefreshCw, Search, ShieldCheck, ShoppingCart, Users, X} from 'lucide-react';
 import {ApiError, clearToken, endpoints, saveToken, token, type Batch, type Movement, type Order, type Product, type Stock, type User} from './api';
 
-type Page = 'overview'|'products'|'product-new'|'invoices'|'invoice-new'|'analytics'|'alerts'|'batches'|'orders'|'movements'|'adjustments'|'users'|'support'|'quotations';
+type Page = 'overview'|'products'|'product-new'|'invoices'|'invoice-new'|'analytics'|'alerts'|'batches'|'orders'|'movements'|'adjustments'|'users'|'quotations';
 type Dialog = 'receive'|'release'|'order'|'adjustment'|null;
 const nav: Array<{id: Page; label: string; icon: typeof Package; section: string}> = [
   {id:'overview',label:'Overview',icon:LayoutDashboard,section:'Workspace'},
@@ -23,7 +22,6 @@ const nav: Array<{id: Page; label: string; icon: typeof Package; section: string
   {id:'orders',label:'Orders',icon:ShoppingCart,section:'Operations'},
   {id:'analytics',label:'Metrics & Analytics',icon:BarChart3,section:'Operations'},
   {id:'quotations',label:'Order Inquiries',icon:ClipboardList,section:'Operations'},
-  {id:'support',label:'Customer Messages',icon:Users,section:'Operations'},
   {id:'users',label:'Team & Access',icon:Users,section:'Administration'},
 ];
 const categories=['Medicines','Analgesics','Antibiotics','Vitamins & Supplements','Medical Supplies','Personal Care','Other'];
@@ -99,7 +97,6 @@ export default function App(){
  {page==='orders'&&<Frame title="Order pipeline" description={`${orders.length} orders · ${totals.pending} pending approval`} action={<SearchBox search={search} setSearch={setSearch}/>}>{filtered(orders,o=>`${o.id} ${o.client} ${o.facility}`).length?<DataTable head={['Order ID','Customer / Facility','Date','Lines','Amount','Status','Actions']}>{filtered(orders,o=>`${o.id} ${o.client} ${o.facility}`).map(o=><tr key={o.id}><td className="table-strong">{o.id}</td><td>{o.client}<span className="sub-cell">{o.facility}</span></td><td>{date(o.date)}</td><td>{o.lines?.length||0}</td><td>{money(o.total)}</td><td><Pill tone={o.status==='Fulfilled'?'good':o.status==='Pending'?'warn':'info'}>{o.status}</Pill></td><td><div className="row-actions">{canWrite&&o.status==='Pending'&&<button className="action-link" disabled={busy} onClick={()=>void action(()=>endpoints.orderAction(o.id,'approve'),`Approve ${o.id} and reserve its stock?`)}>Approve</button>}{canWrite&&(o.status==='Processing'||o.status==='Approved')&&<button className="action-link" disabled={busy} onClick={()=>void action(()=>endpoints.orderAction(o.id,'fulfill'),`Fulfill ${o.id}? This releases reserved stock.`)}>Fulfill</button>}{canWrite&&o.status!=='Fulfilled'&&<button className="action-link danger" disabled={busy} onClick={()=>void action(()=>endpoints.orderAction(o.id,'cancel'),`Cancel ${o.id}?`)}>Cancel</button>}{(!canWrite||o.status==='Fulfilled')&&<span className="muted">—</span>}</div></td></tr>)}</DataTable>:<Empty title="No orders found" description="Create an order to see it in the pipeline."/>}</Frame>}
  {page==='movements'&&<TransactionReports/>}
  {page==='adjustments'&&<div className="two-col"><Frame title="Controlled adjustments" description="Inventory corrections require staff authorization"><div className="explain"><div className="explain-icon"><ShieldCheck size={27}/></div><h3>Two-step approval</h3><p>Sub-admins request stock corrections. Super Admins approve or reject the request before inventory changes.</p>{user.role==='subadmin'&&<button className="btn primary" onClick={()=>open('adjustment')}><Plus size={16}/> New request</button>}{isSuper&&<p className="callout-note">Review requests using their adjustment ID. The current backend does not expose an adjustment listing endpoint.</p>}{user.role==='admin'&&<p className="callout-note">Your role has read-only access to this workflow.</p>}</div></Frame>{isSuper&&<Frame title="Decide an adjustment" description="Use an existing adjustment request ID"><DecisionForm busy={busy} onSubmit={(id,approve)=>void action(()=>endpoints.decideAdjustment(id,approve),`${approve?'Approve':'Reject'} adjustment ${id}?`)}/></Frame>}</div>}
- {page==='support'&&<StaffSupportInbox canWrite={canWrite}/>}
  {page==='users'&&isSuper&&<TeamAccess onAuthLost={()=>{clearToken();setUser(null)}}/>}
  <footer>© {new Date().getFullYear()} Iraseth Pharma · Inventory Console</footer></div></main>
  {menu&&<div className="mobile-scrim" onClick={()=>setMenu(false)}/>}

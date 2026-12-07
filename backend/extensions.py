@@ -52,11 +52,6 @@ def ensure_indexes():
     _index(db.account_state, 'revision')
     _index(db.account_provisioning, 'invitation_id', unique=True)
     _index(db.account_provisioning, [('user_id', 1), ('environment', 1)])
-    _index(db.tracking_challenges, 'id', unique=True)
-    _index(db.tracking_challenges, 'expires_at', expireAfterSeconds=0)
-    _index(db.communication_requests, 'id', unique=True)
-    _index(db.communication_requests, 'challenge_id', unique=True)
-    _index(db.communication_requests, [('status', 1), ('created_at', -1)])
     _index(db.brochure_imports, 'key', unique=True)
     _index(db.products, '_brochure_identity', unique=True,
         partialFilterExpression={'_brochure_identity': {'$type': 'string'}})
@@ -67,17 +62,6 @@ def ensure_indexes():
     _index(db.invoices, "created_at")
     _index(db.invoice_events, "id", unique=True)
     _index(db.invoice_events, [("invoice_id", 1), ("at", -1)])
-    # Order-support OTPs, temporary customer sessions and chat history.
-    _index(db.support_challenges, 'id', unique=True)
-    _index(db.support_challenges, 'expires_at', expireAfterSeconds=0)
-    _index(db.support_challenges, [('order_id', 1), ('email', 1), ('expires_at', -1)])
-    _index(db.support_sessions, 'token_hash', unique=True)
-    _index(db.support_sessions, 'expires_at', expireAfterSeconds=0)
-    _index(db.support_messages, 'id', unique=True)
-    _index(db.support_messages, [('order_id', 1), ('at', -1)])
-    _index(db.support_threads, 'order_id', unique=True)
-    _index(db.support_threads, 'updated_at')
-    _index(db.support_rate_limits, 'expires_at', expireAfterSeconds=0)
     # Batch-mode indexes (created even while feature is disabled).
     _index(db.inventory_batches, 'id', unique=True)
     _index(db.inventory_batches, [('product_id', 1), ('lot', 1),

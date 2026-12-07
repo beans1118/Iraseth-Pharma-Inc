@@ -2,16 +2,16 @@
 
 The Original public Storefront, employee Inventory Dashboard and restricted Developer Administration Portal, backed by separate Company and Developer Flask APIs.
 
-Use Windows 10/11, Python 3.12, Node.js 24/npm, MongoDB Community Server 7+ and Git. From the repository root:
+Use Windows 10/11, Python 3.12, Node.js 24/npm, MongoDB Community Server 7+ and Git. Manual startup commands are in [Instructions](docs/INSTRUCTIONS.md#manual-local-startup). Optional utilities, from the repository root:
 
 ```powershell
-.\Setup-System.cmd
-.\Start-System.cmd
+.\scripts\local\Setup-System.cmd
+.\scripts\local\Start-System.cmd
 # Stop this checkout's services:
-.\Stop-System.cmd
+.\scripts\local\Stop-System.cmd
 ```
 
-Open the [Storefront](http://localhost:3107), [Inventory Dashboard](http://localhost:5176) or [Developer Portal](http://localhost:5182/login). Setup prepares an isolated local database and private configuration; it creates no accounts. Developer access requires authorized individual provisioning and MFA.
+Open the [Storefront](http://localhost:3107), [Inventory Dashboard](http://localhost:5176) or [Developer Portal](http://localhost:5182/login). Customer messaging is removed; quotation requests, My Order, tracking and company contact details remain. Setup prepares an isolated local database and private configuration; it creates no accounts. Developer access requires authorized individual provisioning and MFA.
 
 Applications live in `frontend/`, `storefront/` and `developer-admin/`; HTTP entry points/routes in `api/`; shared business/security services in `backend/`; required assets in `resources/`; supporting utilities in `scripts/`. Actual credentials, database files and backups are private and excluded from Git. Production requires independently authorized HTTPS/private gateway, database roles and managed secrets.
 

@@ -13,9 +13,15 @@ No production infrastructure is configured by setup or this repository handover.
 | Developer Portal | developer-admin; `npm ci`, `npm run build`; serve dist behind private gateway | portal manifest, lockfile/source, gateway |
 | Original Storefront | storefront; `npm ci`, `npm run build`, `npm start` | Storefront source, public assets, manifest/lockfile |
 
-`api/company` owns employee/product/inventory/order/invoice and authorized business request handling. `api/public` contains only deliberately public catalog, quotation, tracking, customer support and legacy customer-order handlers, registered on the Company API. `api/developer` is a separate process; its database identity has no inventory/order/product access. Backend retains shared business, authentication, authorization, lifecycle, encryption, database, migration and validation services.
+`api/company` owns employee/product/inventory/order/invoice and authorized business request handling. `api/public` contains only deliberately public catalog, quotation, reference-only tracking and legacy customer-order handlers, registered on the Company API. `api/developer` is a separate process; its database identity has no inventory/order/product access. Backend retains shared business, authentication, authorization, lifecycle, encryption, database, migration and validation services.
 
-Existing endpoint URLs/formats and auth/rate-limit checks are preserved. Next.js route handlers remain under `storefront/app/api` as required by the framework. Merely importing a public route module does not register staff blueprints. At the network edge allow only approved public methods/paths; never broadly expose staff support paths or use an anonymous `/api/` forwarding rule. Employee paths still require employee JWT/session/role checks.
+Retained endpoint URLs/formats and auth/rate-limit checks are preserved. The Customer Messages/support and communication-request APIs, including tracking email-code/request submission, are removed. Historical messaging collections/documents/indexes are retained; no cleanup migration or database deletion is required. Next.js route handlers remain under `storefront/app/api` as required by the framework. Merely importing a public route module does not register staff blueprints. At the network edge allow only approved public methods/paths; never broadly expose staff paths or use an anonymous `/api/` forwarding rule. Employee paths still require employee JWT/session/role checks.
+
+## Local operation after restructuring
+
+Exact Windows commands for MongoDB, Company API, Developer API, the recovery/monitor worker and all three interfaces are in [INSTRUCTIONS - Manual local startup](INSTRUCTIONS.md#manual-local-startup). The API/worker commands run from the repository root; each interface runs from its own application directory after importing `scripts/local/Use-LocalEnvironment.ps1` using the documented relative path. The MongoDB command retains process/storage ownership required by provisioning.
+
+The optional CMD utilities live only in `scripts/local/`; their paths resolve from their own location, so double-clicking and calls from another working directory work. Setup still delegates to `Setup-System.ps1`, preserves private configuration/data and creates no accounts. Start uses a built Storefront; manual development mode serves current source. These local utilities and the signed Vite gateway are not production supervisors.
 
 ## Production build and startup
 

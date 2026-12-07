@@ -16,8 +16,6 @@ from api.company.backup import bp as backup_bp
 from realtime import socketio
 from api.company.inventory_batches import bp as batch_inventory_bp
 from api.company.order_operations import bp as batch_orders_bp
-from api.public.support import bp as order_support_bp
-from api.company.support import bp as staff_support_bp
 from api.public.orders import bp as public_orders_bp
 from api.company.invoices import bp as invoices_bp
 from api.company.analytics import bp as analytics_bp
@@ -28,7 +26,6 @@ from api.public.quotations import public_bp as public_quotations_bp
 from api.company.quotations import staff_bp as staff_quotations_bp
 from utils.security import client_rate_limit
 from api.public.tracking import bp as tracking_bp
-from api.company.communications import staff_bp as communication_bp
 from api.company.brochure import bp as brochure_bp
 
 
@@ -78,8 +75,6 @@ def create_app() -> Flask:
     app.register_blueprint(backup_bp)
     app.register_blueprint(batch_inventory_bp)
     app.register_blueprint(batch_orders_bp)
-    app.register_blueprint(order_support_bp)
-    app.register_blueprint(staff_support_bp)
     app.register_blueprint(public_orders_bp)
     app.register_blueprint(invoices_bp)
     app.register_blueprint(analytics_bp)
@@ -89,7 +84,6 @@ def create_app() -> Flask:
     app.register_blueprint(public_quotations_bp)
     app.register_blueprint(staff_quotations_bp)
     app.register_blueprint(tracking_bp)
-    app.register_blueprint(communication_bp)
     app.register_blueprint(brochure_bp)
 
     @app.before_request

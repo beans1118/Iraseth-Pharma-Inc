@@ -21,9 +21,8 @@ export async function POST(request: Request) {
     try {data = JSON.parse(raw);} catch {return NextResponse.json({error: 'Invalid JSON.'}, {status: 400, headers});}
     if (!data || typeof data !== 'object' || Array.isArray(data)) return NextResponse.json({error: 'A JSON object is required.'}, {status: 400, headers});
     const {operation = 'track', ...payload} = data;
-    const paths: Record<string, string> = {track: '', 'request-code': '/request-code', 'verify-code': '/verify-code'};
-    if (typeof operation !== 'string' || !Object.hasOwn(paths, operation)) return NextResponse.json({error: 'Invalid tracking operation.'}, {status: 400, headers});
-    const response = await fetch(`${base.replace(/\/$/, '')}/api/public/tracking${paths[operation]}`, {
+    if (operation !== 'track') return NextResponse.json({error: 'Invalid tracking operation.'}, {status: 400, headers});
+    const response = await fetch(`${base.replace(/\/$/, '')}/api/public/tracking`, {
       method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload),
       cache: 'no-store', signal: AbortSignal.timeout(20000),
     });

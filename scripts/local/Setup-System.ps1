@@ -37,6 +37,6 @@ try {
     Run $python @('-B', (Join-Path $PSScriptRoot 'local_system.py'), 'setup', '--mongod', $mongodPath)
     # Builds receive only this checkout's isolated configuration, never private dotenv files.
     Run $python @('-B', (Join-Path $PSScriptRoot 'local_system.py'), 'build')
-    Write-Host 'Setup complete. No developer or employee account was created. Run Start-System.cmd.'
+    Write-Host 'Setup complete. No developer or employee account was created. Run scripts/local/Start-System.cmd.'
     exit 0
 } catch { Write-Host $_.Exception.Message; exit 2 }

@@ -73,12 +73,28 @@ def handle_identity(kernel, handle):
     return {'created': (created.dwHighDateTime << 32) | created.dwLowDateTime, 'executable': buffer.value.lower()}
 
 
+def live_identity(kernel, handle):
+    # Windows can retain an exited process object after its executable is gone.
+    def exited():
+        code = wintypes.DWORD()
+        check(kernel.GetExitCodeProcess(handle, ctypes.byref(code)), 'Cannot inspect service exit status.')
+        return code.value != 259
+    if exited():
+        return None
+    try:
+        return handle_identity(kernel, handle)
+    except ValueError:
+        if exited():
+            return None
+        raise
+
+
 def identity(pid):
     kernel, handle = process_handle(pid)
     if not handle:
         return None
     try:
-        return handle_identity(kernel, handle)
+        return live_identity(kernel, handle)
     finally:
         kernel.CloseHandle(handle)
 
@@ -89,7 +105,10 @@ def terminate_verified(record):
     if not handle:
         return
     try:
-        check(handle_identity(kernel, handle) == record['identity'], 'Service identity changed; no process stopped.')
+        actual = live_identity(kernel, handle)
+        if actual is None:
+            return
+        check(actual == record['identity'], 'Service identity changed; no process stopped.')
         exit_code = wintypes.DWORD()
         check(kernel.GetExitCodeProcess(handle, ctypes.byref(exit_code)), 'Cannot inspect service exit status.')
         if exit_code.value == 259 and not kernel.TerminateProcess(handle, 0):
@@ -132,7 +151,7 @@ def launch(name, command, cwd, env, port=None):
 
 
 def load():
-    check(CONFIG.is_file(), 'Run Setup-System.cmd first.')
+    check(CONFIG.is_file(), 'Run scripts/local/Setup-System.cmd first.')
     runtime = json.loads(CONFIG.read_text(encoding='utf-8'))
     check(runtime['root'] == str(ROOT), 'Private runtime belongs to another checkout. Use a fresh clone without .local-system.')
     check(runtime['ports'] == PORTS, 'Unexpected local application ports.')
@@ -170,7 +189,7 @@ def mongo(runtime, start=True):
     if listening(port):
         check(record and identity(record['pid']) == record['identity'], 'MongoDB port is owned by an unrecorded process; preserved.')
     else:
-        check(start, 'Start-System.cmd must run before provisioning.')
+        check(start, 'Start checkout-owned MongoDB with scripts/local/local_system.py mongo before provisioning.')
         Path(runtime['storage']).mkdir(exist_ok=True)
         launch('mongo', [runtime['mongod'], '--dbpath', runtime['storage'], '--bind_ip', '127.0.0.1',
             '--port', port, '--replSet', 'rs0', '--logpath', str(PRIVATE / 'logs/mongo-server.log'), '--logappend'], ROOT, environment(runtime), port)
@@ -258,7 +277,7 @@ def initialize(runtime):
 def build(runtime):
     # Rebuilding a running Next installation can invalidate its assets.
     check(not any(identity(r['pid']) == r['identity'] for name, r in state().items() if name != 'mongo'),
-          'Stop-System.cmd before repeating setup/build; running applications were preserved.')
+          'scripts/local/Stop-System.cmd before repeating setup/build; running applications were preserved.')
     env = environment(runtime)
     for folder in ('frontend', 'developer-admin', 'storefront'):
         print('Installing and building ' + folder, flush=True)
@@ -292,7 +311,7 @@ def start(runtime):
     for name, folder in (('inventory', 'frontend'), ('portal', 'developer-admin')):
         launch(name, [shutil.which('node.exe'), ROOT / folder / 'node_modules/vite/bin/vite.js', '--host', '127.0.0.1',
             '--port', PORTS[name], '--strictPort'], ROOT / folder, env, PORTS[name])
-    check((ROOT / 'storefront/.next/BUILD_ID').is_file(), 'Run Setup-System.cmd to build the Original Storefront.')
+    check((ROOT / 'storefront/.next/BUILD_ID').is_file(), 'Build the Storefront from storefront/ with the local environment imported before using Start-System.cmd.')
     launch('storefront', [shutil.which('node.exe'), ROOT / 'storefront/node_modules/next/dist/bin/next', 'start',
         '--hostname', '127.0.0.1', '--port', PORTS['storefront']], ROOT / 'storefront', env, PORTS['storefront'])
     launch('worker', [sys.executable, '-B', ROOT / 'scripts/workers/developer_worker.py'], ROOT, env)
@@ -391,7 +410,7 @@ def provision(runtime, args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action', choices=['setup', 'initialize', 'build', 'start', 'stop', 'company', 'provision'])
+    parser.add_argument('action', choices=['setup', 'initialize', 'build', 'start', 'stop', 'mongo', 'company', 'provision'])
     parser.add_argument('--mongod')
     parser.add_argument('--authorize-local', action='store_true')
     parser.add_argument('--email-verified', action='store_true')
@@ -407,7 +426,11 @@ def main():
         prepare(args.mongod)
         return
     runtime = load()
-    if args.action == 'company':
+    if args.action == 'mongo':
+        with mongo(runtime):
+            pass
+        print('Checkout-owned MongoDB is ready on 127.0.0.1:' + str(runtime['mongo_port']))
+    elif args.action == 'company':
         os.environ.update(environment(runtime))
         with mongo(runtime, start=False):
             pass

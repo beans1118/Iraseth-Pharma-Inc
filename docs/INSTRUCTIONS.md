@@ -8,11 +8,11 @@ Repository: [beans1118/Iraseth-Pharma-Inc](https://github.com/beans1118/Iraseth-
 git clone https://github.com/beans1118/Iraseth-Pharma-Inc.git
 cd Iraseth-Pharma-Inc
 git pull --ff-only origin main
-.\Setup-System.cmd
-.\Start-System.cmd
+.\scripts\local\Setup-System.cmd
+.\scripts\local\Start-System.cmd
 ```
 
-For an existing clone, open the repository root, preserve uncommitted work and pull before setup. The three CMD files can also be double-clicked; run them in a terminal when diagnosing errors.
+For an existing clone, open the repository root, preserve uncommitted work and pull before setup. The three CMD files now live in `scripts/local/` as optional utilities. They can be double-clicked from there; run them in a terminal when diagnosing errors. The setup script can also be invoked directly: `powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\scripts\local\Setup-System.ps1`.
 
 Setup installs production Python dependencies and the application lockfiles, builds all three interfaces, generates independent private configuration, and initializes a unique company/control database pair on a checkout-owned MongoDB replica set. It never resets data, creates accounts/products, imports historical catalog data or writes original `iraseth`/`iraseth_dev` databases. Stop applications before repeating setup to rebuild updates.
 
@@ -26,7 +26,70 @@ Setup installs production Python dependencies and the application lockfiles, bui
 
 Services bind to `127.0.0.1`. Use **localhost** in the browser for the portal's secure cookies. The portal supplies its local gateway assertion; direct administrative requests to the Developer API are rejected. MongoDB selects a free isolated port from 27032–27039. Its exact port, database names and storage live in private `.local-system/runtime.json`.
 
-Stop with `.\Stop-System.cmd`; restart with `.\Start-System.cmd`. Only this checkout's recorded processes and verified MongoDB storage are stopped. Accounts/data survive restart and repeat setup. Existing private `.env` files are preserved. Do not copy `.local-system` between checkouts: it is tied to an exact checkout path.
+## Manual local startup
+
+Complete setup once before starting individual services; it installs dependencies, prepares the replica set and generates private settings. Existing installations keep their data and credentials. Do not rerun setup merely to start the system.
+
+Use **seven separate PowerShell terminals**. Start each terminal in the repository root (for example, `Set-Location 'C:\path\to\Iraseth-Pharma-Inc'`). Run MongoDB first, then the APIs, worker and interfaces below. Each code block starts from that root; directory changes are explicit. If Windows restricts scripts, launch a PowerShell session with `powershell.exe -NoProfile -ExecutionPolicy RemoteSigned`; keep the organization's execution policy.
+
+**MongoDB - repository root:**
+
+```powershell
+& '.\backend\.venv\Scripts\python.exe' -B .\scripts\local\local_system.py mongo
+```
+
+This starts only the checkout-owned `mongod.exe` in the background, verifies its storage, loopback binding and single-member `rs0` replica set, then returns. It uses the exact executable, storage and free port recorded by setup in `.local-system/runtime.json` (27032-27039), with `--dbpath`, `--bind_ip 127.0.0.1`, `--port`, `--replSet rs0`, `--logpath` and `--logappend`. Do not substitute the shared Windows MongoDB service or an unrecorded bare `mongod` process: provisioning verifies checkout ownership. MongoDB logs are in `.local-system/logs/mongo-server.log`.
+
+**Company API - repository root:**
+
+```powershell
+. .\scripts\local\Use-LocalEnvironment.ps1
+& '.\backend\.venv\Scripts\python.exe' -B .\scripts\local\local_system.py company
+```
+
+**Developer API - repository root:**
+
+```powershell
+. .\scripts\local\Use-LocalEnvironment.ps1
+& '.\backend\.venv\Scripts\python.exe' -B -m api.developer.app
+```
+
+**Developer recovery/monitor worker - repository root:**
+
+```powershell
+. .\scripts\local\Use-LocalEnvironment.ps1
+& '.\backend\.venv\Scripts\python.exe' -B .\scripts\workers\developer_worker.py
+```
+
+**Inventory Dashboard - `frontend/`:**
+
+```powershell
+Set-Location .\frontend
+. ..\scripts\local\Use-LocalEnvironment.ps1
+npm.cmd run dev -- --port 5176 --strictPort
+```
+
+**Developer Portal - `developer-admin/`:**
+
+```powershell
+Set-Location .\developer-admin
+. ..\scripts\local\Use-LocalEnvironment.ps1
+npm.cmd run dev -- --port 5182 --strictPort
+```
+
+**Storefront - `storefront/`:**
+
+```powershell
+Set-Location .\storefront
+. ..\scripts\local\Use-LocalEnvironment.ps1
+npm.cmd run dev -- --hostname 127.0.0.1 --port 3107
+```
+
+`Use-LocalEnvironment.ps1` validates this checkout's local profile, database scope and private configuration, filters inherited production/legacy variables using the same rules as the launcher, and imports settings into the current terminal without printing secrets. It preserves the private signed local gateway, MFA, account provisioning and mailbox settings. Do not display/export the runtime or use these terminals for production. It does not start services, build, seed or create accounts. Manual Storefront startup uses development mode so current source is served without requiring a production rebuild.
+
+The API/worker/UI commands run in the foreground. Stop them with **Ctrl+C in their own terminals**, in reverse order; then run `.\scripts\local\Stop-System.cmd` from the repository root to stop the recorded MongoDB process. The utility manages only processes it recorded; it does not stop manually started API/worker/UI processes. Do not mix manual and full `Start-System.cmd` startup on occupied ports. For full optional utility operation use `.\scripts\local\Start-System.cmd` and `.\scripts\local\Stop-System.cmd`; Start serves the last built Storefront, so after Storefront source changes build it from `storefront/` with the local environment imported (`npm.cmd run build`) before using that utility. It does not rebuild automatically.
+
+Accounts/data survive restart and repeat setup. Existing private `.env` files are preserved. Do not copy `.local-system` between checkouts: it is tied to an exact checkout path. No Customer Messages inbox, customer chat/contact form or tracking communication request is available. Quotation requests (including quotation notes), My Order, reference status/milestones, order handling and company phone/address/map links remain available. Historical messaging records remain in MongoDB; no collection, document or index is dropped. Startup no longer creates/requires messaging-only indexes.
 
 ## Authorized developer provisioning
 
