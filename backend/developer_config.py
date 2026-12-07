@@ -40,6 +40,8 @@ class DeveloperSettings:
     monitoring_releases: dict = field(default_factory=dict)
     monitoring_interval: int = 60
     telemetry_key: str = field(default='', repr=False)
+    mongo_max_pool_size: int = 100
+    mongo_min_pool_size: int = 0
 
     @classmethod
     def from_environment(cls, values=None):
@@ -60,11 +62,15 @@ class DeveloperSettings:
             developer_mailbox=e.get('DEVELOPER_LOCAL_MAILBOX', ''),
             monitoring_origins=json.loads(e.get('DEVELOPER_MONITORING_ORIGINS', '{}')),
             monitoring_releases=json.loads(e.get('DEVELOPER_MONITORING_RELEASES', '{}')),
-            telemetry_key=e.get('DEVELOPER_TELEMETRY_KEY', ''))
+            telemetry_key=e.get('DEVELOPER_TELEMETRY_KEY', ''),
+            mongo_max_pool_size=int(e.get('DEVELOPER_MONGO_MAX_POOL_SIZE', '100')),
+            mongo_min_pool_size=int(e.get('DEVELOPER_MONGO_MIN_POOL_SIZE', '0')))
         obj.validate()
         return obj
 
     def validate(self):
+        if self.mongo_max_pool_size < 1 or not 0 <= self.mongo_min_pool_size <= self.mongo_max_pool_size:
+            raise ValueError('Developer MongoDB pools require max >= 1 and 0 <= min <= max')
         if self.profile not in ('local', 'production'):
             raise ValueError('Developer profile must be explicit local or production')
         origin, activation, mongo = urlsplit(self.origin), urlsplit(self.activation_origin), urlsplit(self.mongo_uri)

@@ -16,5 +16,5 @@ Open the [Storefront](http://localhost:3107), [Inventory Dashboard](http://local
 Applications live in `frontend/`, `storefront/` and `developer-admin/`; HTTP entry points/routes in `api/`; shared business/security services in `backend/`; required assets in `resources/`; supporting utilities in `scripts/`. Actual credentials, database files and backups are private and excluded from Git. Production requires independently authorized HTTPS/private gateway, database roles and managed secrets.
 
 - [Instructions](docs/INSTRUCTIONS.md): clone/pull, setup, account provisioning, operation and troubleshooting.
-- [Deployment](docs/DEPLOYMENT.md): production entry points, configuration, security and recovery prerequisites.
+- [Deployment](docs/DEPLOYMENT.md): Vercel Pro project settings, MongoDB configuration, security and remaining release blockers. The production target uses the existing irasethpharma.com domain and has no Render dependency.
 - [Updates](docs/UPDATES.md): final application selection, improvements and repository restructuring.

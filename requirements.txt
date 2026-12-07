@@ -1,0 +1,2 @@
+# Vercel's root Python project uses the same runtime dependencies as local setup.
+-r backend/requirements.txt

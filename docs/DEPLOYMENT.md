@@ -2,6 +2,8 @@
 
 No production infrastructure is configured by setup or this repository handover. Obtain deployment authorization and complete the prerequisites below.
 
+The production target is **Vercel Pro for all interfaces and both APIs, MongoDB hosting, and the existing irasethpharma.com domain**. There is no Render dependency. This repository prepares compatible packaging; it does not certify the unresolved gateway, realtime or worker architecture for release. No paid service or change to the security boundary is authorized by these settings.
+
 ## Architecture and required files
 
 | Service | Entry/build | Required source |
@@ -23,7 +25,51 @@ Exact Windows commands for MongoDB, Company API, Developer API, the recovery/mon
 
 The optional CMD utilities live only in `scripts/local/`; their paths resolve from their own location, so double-clicking and calls from another working directory work. Setup still delegates to `Setup-System.ps1`, preserves private configuration/data and creates no accounts. Start uses a built Storefront; manual development mode serves current source. These local utilities and the signed Vite gateway are not production supervisors.
 
-## Production build and startup
+## Vercel projects and settings
+
+Create/configure projects only after deployment authorization. Keep automatic Production and Preview deployments disabled until the release blockers below are resolved. Hostnames below are proposed assignments under the existing domain, not provisioned DNS records. Keep the existing registrar and email MX/SPF/DKIM/DMARC records.
+
+| Project | Root Directory | Framework/build/output | Proposed production domain |
+| --- | --- | --- | --- |
+| Storefront | `storefront` | Next.js; `npm ci`; `npm run build`; framework default output | `irasethpharma.com` (optionally redirect `www`) |
+| Inventory | `frontend` | Vite; `npm ci`; `npm run build`; `dist` | `inventory.irasethpharma.com` |
+| Developer Portal | `developer-admin` | Vite; `npm ci`; `npm run build`; `dist` | `developer.irasethpharma.com` |
+| Company API | repository root | Flask; Python install/build/output defaults; `app.py:app` | `api.irasethpharma.com` |
+| Developer API | repository root, separate project | Flask; same defaults; `app.py:app` | No public application origin approved; gateway routing unresolved |
+
+Use Node **24.x** (pinned in each UI manifest/lock) and Python **3.12** (root `.python-version`). The root `requirements.txt` includes the existing backend requirements, keeping one runtime dependency source. Do not run a root npm build or a Gunicorn/Flask development-server start command on Vercel. The Flask preset turns the selected app into one Fluid function. Root `vercel.json` uses a standard 300-second duration with no beta settings, external rewrites, paid add-ons, Cron jobs or Daemons. UI configurations are read from their own roots.
+
+Set **`IRASETH_VERCEL_SERVICE=company`** in the Company project and **`IRASETH_VERCEL_SERVICE=developer`** in the Developer API project. The root selector rejects missing/unknown services and non-production profiles; it imports only the assigned API. Existing API paths and all authentication/database checks remain in those applications. Do not select services with browser headers, URL paths or a request parameter. Neither API is embedded into the Storefront or portal.
+
+Root `.vercelignore` and function bundle exclusions omit private dotenv, local runtime/data, keys, backups, dependencies, reports and UI sources while retaining `api/`, `backend/` and `resources/brochure/`. Each UI also excludes its private dotenv and generated dependencies/builds from CLI uploads. Use clean source builds; never upload local private files. Python packages are installed by the builder. The retained Gunicorn dependency supports existing standalone/local workflows; it is not the Vercel supervisor. Do not install the optional offline PDF renderer in runtime functions.
+
+### Production environment assignment
+
+Use `.env.example` only as a sanitized reference. Enter values as project-scoped settings/secrets; never copy it wholesale into every project. Enable Vercel's automatic system environment variables so its `VERCEL=1` marker is present; Company configuration skips dotenv loading there. Do not set `IRASETH_LOCAL_SYSTEM` in hosting. Configure Preview with independent isolated credentials/databases and approved origins; never connect automatic preview builds to production data or use local/bootstrap credentials in production.
+
+| Project | Settings to inject |
+| --- | --- |
+| Company API | selector `company`; `APP_ENV=production`, explicit deployment/account environment, authenticated TLS `MONGO_URI` and explicit DB name; exact inventory CORS/activation origins; JWT, independent legacy seed guard values; SMTP/account SMTP; batch readiness, socket auth and existing rate/security settings; Company telemetry key |
+| Developer API | Service selector: `developer`; `DEVELOPER_PROFILE=production`; independent TLS database connection, scoped database permissions, operator and gateway identities, issuer, public verification material, CSRF and MFA settings, approval configuration, verified origins, RP ID, management contacts, dedicated SMTP and monitoring configuration. |
+| Storefront | server-only `CATALOG_API_BASE_URL=https://api.irasethpharma.com` and `TECHNICAL_REPORTING_KEY`; public `NEXT_PUBLIC_STAFF_LOGIN_URL=https://inventory.irasethpharma.com`; `NEXT_TELEMETRY_DISABLED=1` |
+| Inventory | public build-time `VITE_API_BASE_URL=https://api.irasethpharma.com`; no API secrets |
+| Developer Portal | no backend credentials or signing keys in the build; same-origin `/developer-api` remains the required API path |
+
+The template proposes pool maxima of 10/minima of 0 for each API. Developer pool settings are optional and retain the old local defaults (100/0) when omitted. Size Atlas connection capacity for **all** function instances, projects and the worker; a pool limit is per instance, not global. Select a function region close to MongoDB after confirming availability/cost. Do not migrate schema or create accounts during build/startup. Prepare roles/indexes/readiness separately with independently authorized credentials.
+
+### Unresolved production release requirements
+
+- **Developer gateway:** portal SPA routes and security headers are prepared, but `/developer-api` deliberately does not fall back to HTML or forward anonymously. No production signer or loopback bypass is implemented. Vercel Authentication with **All Deployments** protects production and generated URLs at no additional protection charge, but its access gate is not a verified named-operator identity for the application. Shared links, exceptions and automation bypasses must not become operator authority. An approved identity-verifying server gateway must preserve one-use RS256 assertions and key separation. Replacing the Developer API's loopback-only ingress with service-to-service HTTPS is a material security decision requiring owner approval. Keep MFA, CSRF/Origin/cookies, replay checks and exact DB allowlists. Protect all portal/API deployment aliases, not only custom domains. Monitoring currently cannot authenticate to private hosted targets and must be addressed with the gateway, without exposing sensitive health data.
+- **Socket.IO:** the Flask-SocketIO implementation remains intact and Vercel now supports it. Rooms/broadcasts are process-local; a single project/function is not a single guaranteed instance. A reviewed shared pub/sub service and authenticated client reconnect/rejoin/state refresh are required; WebSocket transport is needed. Connections end at the function duration limit. No broker, new charges, polling replacement or disabled authorization has been introduced.
+- **Workers/email/telemetry:** the recovery worker still polls every second, processes encrypted queued identifiers and maintains the heartbeat required for recovery availability. It cannot be replaced by a once-per-minute Cron job without changing timing/heartbeat behavior. Vercel Daemons are public beta and bill allocated memory even while idle; no Daemon or separate paid host is configured. Thread-pool email and the in-memory telemetry thread are not durable after a function responds. An approved execution/outbox design must preserve async response semantics, encrypted recovery and DB restrictions; increasing function duration alone does not solve this. No startup/scheduled job has been added that could send mail or touch production data.
+- **Large responses/backups:** the 14.2 MB brochure stays a staff-authorized Flask `send_file` response, which already uses file iteration. Vercel Python supports streaming; verify end-to-end download streaming/headers on the authorized hosted environment before release (buffered responses are limited to 4.5 MB). Keep large JSON pages within that bound; the public catalog already paginates. Do not publish protected PDFs in a public directory or silently truncate results. Filesystem backup creation/download cannot rely on ephemeral function storage. Batch mode already blocks legacy backup creation; retained downloads and independent backup/restore still need approved protected durable storage.
+- **Networking/cost:** confirm trusted proxy hops/header sanitization before retaining `TRUST_PROXY_COUNT=1`; test real client-IP rate-limit behavior. Atlas IP restrictions need reviewed egress for both APIs and the worker. Vercel Static IPs currently cost $100/project/month plus transfer; coverage for the worker must be confirmed. Do not replace allowlisting with unrestricted Atlas access. Shared pub/sub, durable storage, SMTP and any continuous worker may add costs; obtain owner approval before enabling them. Vercel Pro and MongoDB alone do not resolve these requirements.
+
+Sources checked December 7, 2026: [Flask](https://vercel.com/docs/frameworks/backend/flask), [Python packaging/streaming](https://vercel.com/docs/functions/runtimes/python), [function limits](https://vercel.com/docs/functions/limitations), [WebSockets](https://vercel.com/docs/functions/websockets), [deployment protection pricing](https://vercel.com/docs/deployment-protection/usage-and-pricing), [Passport identity](https://vercel.com/kb/guide/vercel-passport), [Daemons limits](https://vercel.com/docs/daemons/limits), [Static IPs](https://vercel.com/docs/networking/static-ips). Pricing/availability must be reconfirmed before purchase.
+
+For targeted offline verification of this preparation only, run `backend\.venv\Scripts\python.exe -B scripts/verification/check_vercel_preparation.py`, then `node scripts/verification/check_vercel_packaging.cjs` (uses the existing frontend install), and the Developer Portal build with `npm run build` in `developer-admin/`. The selector checks use fake application modules and no database/network. These checks do not replace authorized hosted ingress, realtime, streaming, SMTP or worker verification.
+
+## Standalone runtime reference (not Vercel launch commands)
 
 Use Node 24 and Python 3.12. On Linux, from repository root with a managed virtual environment:
 
@@ -34,7 +80,7 @@ gunicorn --bind 127.0.0.1:5022 --workers 1 --threads 8 api.developer.wsgi:app
 python scripts/workers/developer_worker.py
 ```
 
-Supervise each process independently. Company Gunicorn changes to repository root and keeps the backend import path available through the API package. It uses one gthread worker/eight threads, creates MongoClient after fork and does not preload. Socket.IO rooms remain process-local: additional workers/instances require a reviewed shared queue. Flask development servers and the local signed Vite gateway are local only.
+These retained commands describe the existing process model; they do not configure another production provider or resolve the Vercel release blockers. Standalone processes need independent supervision. Company Gunicorn changes to repository root and keeps the backend import path available through the API package. It uses one gthread worker/eight threads, creates MongoClient after fork and does not preload. Socket.IO rooms remain process-local: additional workers/instances require a reviewed shared queue. Flask development servers and the local signed Vite gateway are local only.
 
 Build each UI in its own directory with `npm ci` and `npm run build`. Serve dashboard/portal dist using SPA fallback. Serve the portal through the approved private gateway; [gateway configuration outline](../config/deployment/private-gateway.conf.example) requires provider-specific implementation. Run the Storefront as a Next.js server/default output; static export is unsupported because SSR/proxy handlers are required. Respect font/license notices and verify source-content/publication rights and company claims before release.
 

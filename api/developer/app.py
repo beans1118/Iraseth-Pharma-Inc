@@ -22,7 +22,9 @@ COOKIE = '__Host-iraseth_developer'
 def create_developer_app(settings=None, client=None):
     settings = settings or DeveloperSettings.from_environment()
     settings.validate()
-    client = client or MongoClient(settings.mongo_uri, appname='iraseth-developer-administration', serverSelectionTimeoutMS=5000)
+    client = client or MongoClient(settings.mongo_uri, appname='iraseth-developer-administration',
+        serverSelectionTimeoutMS=5000, maxPoolSize=settings.mongo_max_pool_size,
+        minPoolSize=settings.mongo_min_pool_size)
     client.admin.command('ping')
     if settings.profile == 'local':
         from utils.disposable_mongo import disposable_endpoint

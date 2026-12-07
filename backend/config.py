@@ -6,7 +6,7 @@ and deployment-specific values do not need to live in source control.
 import os
 from dotenv import load_dotenv
 
-if os.environ.get('IRASETH_LOCAL_SYSTEM') != '1':
+if os.environ.get('IRASETH_LOCAL_SYSTEM') != '1' and os.environ.get('VERCEL') != '1':
     load_dotenv()
 
 
@@ -66,8 +66,8 @@ class Config:
     )
 
     # Trusted reverse proxies. Local development should leave this at 0.
-    # Render normally uses one trusted proxy hop. If Cloudflare is later added
-    # in front, review this value against the final proxy chain before launch.
+    # Review the final hosting/gateway proxy chain before trusting forwarded
+    # client addresses, scheme or host. Do not assume a provider's hop count.
     TRUST_PROXY_COUNT = _int(os.getenv("TRUST_PROXY_COUNT"), 0, 0)
 
     # Fixed-window API rate limits. These are enforced through MongoDB so the

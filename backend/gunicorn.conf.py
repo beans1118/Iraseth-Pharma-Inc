@@ -1,4 +1,4 @@
-"""Render: run from repo root so resources/brochure remains available."""
+"""Standalone WSGI hosting: keep repository resources available; not used by Vercel."""
 import os
 from pathlib import Path
 
