@@ -5,7 +5,7 @@
   "functions": {
     "app.py": {
       "maxDuration": 300,
-      "excludeFiles": "{.env,.env.*,*.pem,*.key,*.p12,*.pfx,*.bson,*.bson.gz,*.db,*.sqlite*,*.log,*.bak,*.zip,*.rar,*.pyc,.venv/**,venv/**,node_modules/**,__pycache__/**,backups/**,frontend/**,storefront/**,developer-admin/**,scripts/**,docs/**,config/**,.git/**,.vercel/**,.local-system/**,.iraseth-review/**,.handover-work/**,.agents/**,.codex/**,.aws/**,tests/**,*_tests/**,test-results/**,playwright-report/**,**/.env,**/.env.*,**/.venv/**,**/venv/**,**/node_modules/**,**/__pycache__/**,**/*.pyc,**/backups/**,**/*.pem,**/*.key,**/*.p12,**/*.pfx,**/*.bson,**/*.bson.gz,**/*.db,**/*.sqlite*,**/*.log,**/*.bak,**/*.zip,**/*.rar}"
+      "excludeFiles": "{{frontend,storefront,developer-admin,scripts,docs,config,tests,*_tests,test-results,playwright-report,.*}/**,**/.env*,**/*.{pem,key,p12,pfx,bson,bson.gz,db,sqlite*,log,bak,zip,rar,pyc},**/{.venv,venv,node_modules,__pycache__,backups}/**}"
     }
   }
 }
